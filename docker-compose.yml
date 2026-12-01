@@ -1,0 +1,14 @@
+services:
+  dev:
+    build: .
+    volumes:
+      - .:/workspace
+      - venv_data:/opt/venv
+    environment:
+      - UV_PROJECT_ENVIRONMENT=/opt/venv
+    ports:
+      - "8000:8000"
+      - "5173:5173"
+
+volumes:
+  venv_data:

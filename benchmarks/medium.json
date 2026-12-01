@@ -1,0 +1,504 @@
+{
+  "name": "medium",
+  "description": "Mid-size 25-station city with 150 scooters and 3 rebalancing vans.",
+  "stations": [
+    {
+      "id": "S01",
+      "name": "Oakwood",
+      "x": 7.985,
+      "y": 4.873,
+      "zone_type": "residential",
+      "capacity": 13,
+      "initial_scooters": 2
+    },
+    {
+      "id": "S02",
+      "name": "Maple Heights",
+      "x": 7.085,
+      "y": 7.229,
+      "zone_type": "residential",
+      "capacity": 13,
+      "initial_scooters": 2
+    },
+    {
+      "id": "S03",
+      "name": "Riverside",
+      "x": 5.047,
+      "y": 9.098,
+      "zone_type": "residential",
+      "capacity": 13,
+      "initial_scooters": 2
+    },
+    {
+      "id": "S04",
+      "name": "Pinecrest",
+      "x": 2.037,
+      "y": 6.144,
+      "zone_type": "residential",
+      "capacity": 13,
+      "initial_scooters": 2
+    },
+    {
+      "id": "S05",
+      "name": "Sunset Park",
+      "x": 0.381,
+      "y": 5.532,
+      "zone_type": "residential",
+      "capacity": 13,
+      "initial_scooters": 2
+    },
+    {
+      "id": "S06",
+      "name": "Willow Creek",
+      "x": 2.081,
+      "y": 1.863,
+      "zone_type": "residential",
+      "capacity": 13,
+      "initial_scooters": 2
+    },
+    {
+      "id": "S07",
+      "name": "Meadowbrook",
+      "x": 4.933,
+      "y": 1.792,
+      "zone_type": "residential",
+      "capacity": 13,
+      "initial_scooters": 2
+    },
+    {
+      "id": "S08",
+      "name": "Cedar Hills",
+      "x": 6.823,
+      "y": 2.825,
+      "zone_type": "residential",
+      "capacity": 13,
+      "initial_scooters": 2
+    },
+    {
+      "id": "S09",
+      "name": "Financial Plaza",
+      "x": 5.132,
+      "y": 4.611,
+      "zone_type": "business",
+      "capacity": 16,
+      "initial_scooters": 8
+    },
+    {
+      "id": "S10",
+      "name": "Tech Tower",
+      "x": 4.998,
+      "y": 5.182,
+      "zone_type": "business",
+      "capacity": 16,
+      "initial_scooters": 9
+    },
+    {
+      "id": "S11",
+      "name": "Commerce Hub",
+      "x": 4.65,
+      "y": 5.249,
+      "zone_type": "business",
+      "capacity": 16,
+      "initial_scooters": 8
+    },
+    {
+      "id": "S12",
+      "name": "Innovation Sq",
+      "x": 3.529,
+      "y": 4.729,
+      "zone_type": "business",
+      "capacity": 16,
+      "initial_scooters": 9
+    },
+    {
+      "id": "S13",
+      "name": "Civic Center",
+      "x": 3.694,
+      "y": 3.552,
+      "zone_type": "business",
+      "capacity": 16,
+      "initial_scooters": 8
+    },
+    {
+      "id": "S14",
+      "name": "Enterprise Park",
+      "x": 5.033,
+      "y": 3.837,
+      "zone_type": "business",
+      "capacity": 16,
+      "initial_scooters": 8
+    },
+    {
+      "id": "S15",
+      "name": "Botanical Garden",
+      "x": 6.675,
+      "y": 4.939,
+      "zone_type": "leisure",
+      "capacity": 13,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S16",
+      "name": "Harbor Walk",
+      "x": 5.409,
+      "y": 5.9,
+      "zone_type": "leisure",
+      "capacity": 13,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S17",
+      "name": "Arts District",
+      "x": 3.458,
+      "y": 6.077,
+      "zone_type": "leisure",
+      "capacity": 13,
+      "initial_scooters": 9
+    },
+    {
+      "id": "S18",
+      "name": "Old Town",
+      "x": 3.912,
+      "y": 3.766,
+      "zone_type": "leisure",
+      "capacity": 13,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S19",
+      "name": "Arena Promenade",
+      "x": 5.159,
+      "y": 3.454,
+      "zone_type": "leisure",
+      "capacity": 13,
+      "initial_scooters": 11
+    },
+    {
+      "id": "S20",
+      "name": "Central Station",
+      "x": 6.794,
+      "y": 5.156,
+      "zone_type": "transit_hub",
+      "capacity": 16,
+      "initial_scooters": 8
+    },
+    {
+      "id": "S21",
+      "name": "North Terminal",
+      "x": 5.344,
+      "y": 7.156,
+      "zone_type": "transit_hub",
+      "capacity": 16,
+      "initial_scooters": 7
+    },
+    {
+      "id": "S22",
+      "name": "West Interchange",
+      "x": 2.285,
+      "y": 4.681,
+      "zone_type": "transit_hub",
+      "capacity": 16,
+      "initial_scooters": 8
+    },
+    {
+      "id": "S23",
+      "name": "East Metro",
+      "x": 4.378,
+      "y": 2.889,
+      "zone_type": "transit_hub",
+      "capacity": 16,
+      "initial_scooters": 8
+    },
+    {
+      "id": "S24",
+      "name": "Main Depot",
+      "x": 7.63,
+      "y": 4.389,
+      "zone_type": "service_hub",
+      "capacity": 98,
+      "initial_scooters": 2
+    },
+    {
+      "id": "S25",
+      "name": "North Service Hub",
+      "x": 2.061,
+      "y": 5.148,
+      "zone_type": "service_hub",
+      "capacity": 98,
+      "initial_scooters": 1
+    }
+  ],
+  "edges": [
+    {
+      "source": "S01",
+      "target": "S15",
+      "distance_km": 1.614
+    },
+    {
+      "source": "S01",
+      "target": "S20",
+      "distance_km": 1.519
+    },
+    {
+      "source": "S01",
+      "target": "S24",
+      "distance_km": 0.712
+    },
+    {
+      "source": "S02",
+      "target": "S03",
+      "distance_km": 3.488
+    },
+    {
+      "source": "S02",
+      "target": "S16",
+      "distance_km": 2.557
+    },
+    {
+      "source": "S02",
+      "target": "S20",
+      "distance_km": 2.391
+    },
+    {
+      "source": "S02",
+      "target": "S21",
+      "distance_km": 2.091
+    },
+    {
+      "source": "S03",
+      "target": "S16",
+      "distance_km": 4.006
+    },
+    {
+      "source": "S03",
+      "target": "S21",
+      "distance_km": 2.178
+    },
+    {
+      "source": "S04",
+      "target": "S05",
+      "distance_km": 2.216
+    },
+    {
+      "source": "S04",
+      "target": "S17",
+      "distance_km": 1.71
+    },
+    {
+      "source": "S04",
+      "target": "S22",
+      "distance_km": 1.925
+    },
+    {
+      "source": "S04",
+      "target": "S25",
+      "distance_km": 1.201
+    },
+    {
+      "source": "S05",
+      "target": "S22",
+      "distance_km": 2.694
+    },
+    {
+      "source": "S05",
+      "target": "S25",
+      "distance_km": 1.935
+    },
+    {
+      "source": "S06",
+      "target": "S13",
+      "distance_km": 2.597
+    },
+    {
+      "source": "S06",
+      "target": "S18",
+      "distance_km": 3.165
+    },
+    {
+      "source": "S06",
+      "target": "S23",
+      "distance_km": 2.719
+    },
+    {
+      "source": "S07",
+      "target": "S14",
+      "distance_km": 2.455
+    },
+    {
+      "source": "S07",
+      "target": "S19",
+      "distance_km": 1.854
+    },
+    {
+      "source": "S07",
+      "target": "S23",
+      "distance_km": 1.573
+    },
+    {
+      "source": "S08",
+      "target": "S14",
+      "distance_km": 2.597
+    },
+    {
+      "source": "S08",
+      "target": "S19",
+      "distance_km": 2.114
+    },
+    {
+      "source": "S08",
+      "target": "S24",
+      "distance_km": 1.955
+    },
+    {
+      "source": "S09",
+      "target": "S10",
+      "distance_km": 0.748
+    },
+    {
+      "source": "S09",
+      "target": "S11",
+      "distance_km": 1.055
+    },
+    {
+      "source": "S09",
+      "target": "S14",
+      "distance_km": 0.939
+    },
+    {
+      "source": "S09",
+      "target": "S19",
+      "distance_km": 1.343
+    },
+    {
+      "source": "S10",
+      "target": "S11",
+      "distance_km": 0.418
+    },
+    {
+      "source": "S10",
+      "target": "S16",
+      "distance_km": 1.051
+    },
+    {
+      "source": "S11",
+      "target": "S12",
+      "distance_km": 1.394
+    },
+    {
+      "source": "S11",
+      "target": "S16",
+      "distance_km": 1.121
+    },
+    {
+      "source": "S11",
+      "target": "S17",
+      "distance_km": 1.64
+    },
+    {
+      "source": "S12",
+      "target": "S13",
+      "distance_km": 1.527
+    },
+    {
+      "source": "S12",
+      "target": "S17",
+      "distance_km": 1.696
+    },
+    {
+      "source": "S12",
+      "target": "S18",
+      "distance_km": 1.356
+    },
+    {
+      "source": "S12",
+      "target": "S22",
+      "distance_km": 1.621
+    },
+    {
+      "source": "S12",
+      "target": "S25",
+      "distance_km": 1.852
+    },
+    {
+      "source": "S13",
+      "target": "S18",
+      "distance_km": 0.349
+    },
+    {
+      "source": "S13",
+      "target": "S23",
+      "distance_km": 1.175
+    },
+    {
+      "source": "S14",
+      "target": "S18",
+      "distance_km": 1.443
+    },
+    {
+      "source": "S14",
+      "target": "S19",
+      "distance_km": 0.516
+    },
+    {
+      "source": "S15",
+      "target": "S20",
+      "distance_km": 0.269
+    },
+    {
+      "source": "S15",
+      "target": "S24",
+      "distance_km": 1.451
+    },
+    {
+      "source": "S16",
+      "target": "S20",
+      "distance_km": 1.867
+    },
+    {
+      "source": "S16",
+      "target": "S21",
+      "distance_km": 1.429
+    },
+    {
+      "source": "S18",
+      "target": "S23",
+      "distance_km": 1.14
+    },
+    {
+      "source": "S19",
+      "target": "S23",
+      "distance_km": 1.258
+    },
+    {
+      "source": "S20",
+      "target": "S24",
+      "distance_km": 1.308
+    },
+    {
+      "source": "S22",
+      "target": "S25",
+      "distance_km": 0.61
+    }
+  ],
+  "vans": [
+    {
+      "id": "V1",
+      "start_station_id": "S24",
+      "capacity": 16,
+      "speed_kmh": 30.0
+    },
+    {
+      "id": "V2",
+      "start_station_id": "S25",
+      "capacity": 16,
+      "speed_kmh": 30.0
+    },
+    {
+      "id": "V3",
+      "start_station_id": "S20",
+      "capacity": 16,
+      "speed_kmh": 30.0
+    }
+  ],
+  "base_demand_scale": 1.1
+}

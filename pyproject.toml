@@ -1,0 +1,42 @@
+[project]
+name = "scooter-rebalancing-ai"
+version = "0.1.0"
+description = "Smart E-Scooter Rebalancing & Routing AI Simulation Platform"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.0",
+    "numpy>=1.26",
+    "networkx>=3.2",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "httpx>=0.27",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+strict_equality = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
