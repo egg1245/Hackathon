@@ -9,7 +9,7 @@ run_py() {
 }
 
 run_fe() {
-    docker compose run --rm dev sh -c "cd frontend && npm run build"
+    docker compose run --rm dev sh -c "cd frontend && pnpm install --frozen-lockfile && pnpm test && pnpm build"
 }
 
 case "${1:-}" in

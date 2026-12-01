@@ -1,0 +1,67 @@
+.map-section { min-width: 0; }
+.map-panel { height: 590px; position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 11px 11px 0 0; background: #111c25; }
+#map { width: 100%; height: 100%; position: absolute; inset: 0; display: block; cursor: grab; touch-action: none; }
+#map:active { cursor: grabbing; }
+.map-title { position: absolute; top: 24px; left: 24px; pointer-events: none; text-shadow: 0 2px 8px #111c25; }
+.map-title h2 { font-size: 1.25rem; margin: 7px 0; }
+.map-note { font-size: .75rem; color: #b1c3ce; background: #111c25b0; }
+.map-badge { position: absolute; right: 24px; top: 24px; padding: 9px 12px; border: 1px solid #3b514e; border-radius: 6px; background: #23332cee; color: #d9e8c5; font-size: .8rem; }
+.map-loading { position: absolute; inset: 0; display: grid; place-items: center; background: #111c25ee; padding: 30px; text-align: center; font-size: 1rem; z-index: 3; }
+.map-tools { position: absolute; bottom: 105px; right: 19px; display: flex; flex-direction: column; border: 1px solid #425966; border-radius: 6px; overflow: hidden; }
+.map-tools button { width: 34px; height: 34px; border: 0; background: #1b2b36ee; color: #d6e4ec; font-size: 22px; }
+.map-tools button + button { border-top: 1px solid #425966; }
+.map-tools button:hover { background: #344a4b; }
+.map-legend { position: absolute; left: 20px; bottom: 41px; display: flex; gap: 18px; font-size: .75rem; padding: 6px 9px; border-radius: 4px; background: #111c25e8; }
+.map-legend span { display: flex; gap: 7px; align-items: center; }
+.map-legend i { width: 7px; height: 7px; border-radius: 50%; }
+.empty { background: #ff8b82; }
+.low { background: #e8b96f; }
+.available { background: #c9f36b; }
+.depot { background: #b7a3ff; }
+#attribution { position: absolute; bottom: 10px; right: 14px; padding: 2px 5px; background: #111c25cc; text-decoration: none; color: #a4bac8; font-size: .7rem; }
+.timeline { background: var(--panel); padding: 18px 22px; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 11px 11px; }
+.timeline-header { display: flex; align-items: center; gap: 14px; }
+.play-button { min-width: 67px; padding: 10px 12px; }
+.time-block { flex: 1; display: flex; align-items: baseline; gap: 11px; }
+.time-block strong { font-size: 1.6rem; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.time-block span { font-size: .7rem; color: var(--muted); letter-spacing: .06em; }
+.speed-label { font-size: .8rem; color: var(--muted); margin: 0; }
+#speed { width: 128px; min-height: 36px; padding: 8px 26px 8px 9px; font-size: .8rem; }
+#end { white-space: nowrap; font-size: .8rem; }
+.timeline-labels { display: flex; justify-content: space-between; font-size: .7rem; color: #94aab8; margin-top: 5px; }
+.timeline .help { margin-top: 13px; }
+@media (min-width: 1500px) { .map-panel { height: 650px; } }
+@media (max-width: 1150px) {
+  .map-panel { height: 580px; }
+  .map-badge { top: 100px; left: 24px; right: auto; }
+  .timeline-header { flex-wrap: wrap; gap: 10px; }
+  .time-block { min-width: 100px; }
+  .time-block span, .speed-label { display: none; }
+  .timeline { padding: 15px; }
+  #speed { width: 110px; }
+  #end { margin-left: auto; }
+  .map-legend { gap: 12px; left: 10px; font-size: .7rem; }
+}
+@media (max-width: 850px) {
+  .map-panel { height: 540px; }
+  .map-badge { top: 24px; right: 18px; left: auto; }
+  .time-block span { display: inline; }
+  .map-legend { gap: 16px; font-size: .75rem; }
+}
+@media (max-width: 540px) {
+  .map-title { left: 18px; top: 19px; }
+  .map-title h2 { font-size: 1.1rem; }
+  .map-title .eyebrow { font-size: .65rem; }
+  .map-note { display: block; max-width: 150px; font-size: .7rem; line-height: 1.5; }
+  .map-badge { right: 12px; top: 19px; padding: 8px; font-size: .7rem; max-width: 145px; }
+  .map-legend { gap: 10px; font-size: .65rem; left: 9px; }
+  .map-legend span { gap: 5px; }
+  .map-legend i { width: 6px; height: 6px; }
+  .time-block { min-width: 75px; }
+  .time-block span { display: none; }
+  .time-block strong { font-size: 1.4rem; }
+  #speed { width: 105px; }
+  #end { font-size: .75rem; }
+  .timeline-header { gap: 9px; }
+  #attribution { font-size: .65rem; }
+}

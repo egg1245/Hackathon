@@ -11,6 +11,7 @@ from core.schemas import (
     AlgorithmName,
     ComparisonEntry,
     ComparisonResponse,
+    Scenario,
     ScenarioSummary,
     SimulateRequest,
     SimulationConfig,
@@ -46,6 +47,14 @@ def health_check() -> dict[str, str]:
 def get_scenarios() -> list[ScenarioSummary]:
     """List available benchmark scenarios with fleet and graph metadata."""
     return list_scenario_summaries()
+
+
+@app.get("/api/scenarios/{scenario_name}", response_model=Scenario)
+def get_scenario(scenario_name: str) -> Scenario:
+    """Return initial station and fleet data without running an optimizer."""
+    if scenario_name not in {item.name for item in list_scenario_summaries()}:
+        raise HTTPException(status_code=404, detail=f"Unknown scenario: {scenario_name}")
+    return load_scenario(scenario_name)
 
 
 @app.post("/api/simulate", response_model=SimulationResult)

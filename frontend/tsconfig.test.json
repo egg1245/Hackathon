@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": false, "outDir": ".test-build", "rootDir": "src" },
+  "include": ["src/contracts.ts", "src/geometry.ts", "src/store.ts", "src/format.ts"]
+}

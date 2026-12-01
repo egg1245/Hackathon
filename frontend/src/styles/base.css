@@ -1,0 +1,52 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e7eef2; background: #0c1318; font-synthesis: none;
+  --muted: #9db0bc; --green: #c9f36b; --panel: #141f26; --border: #2b3c46;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+h1 { font-size: clamp(1.9rem, 3vw, 2.7rem); font-weight: 550; letter-spacing: -.06em; margin: 10px 0; }
+h2 { font-size: 1.1rem; font-weight: 550; letter-spacing: -.02em; margin: 0; }
+h3 { font-size: 1.05rem; margin-top: 24px; }
+p { color: var(--muted); font-size: 1rem; line-height: 1.6; margin: 0; }
+.eyebrow { font-size: .75rem; letter-spacing: .12em; font-weight: 600; color: var(--muted); }
+.help { font-size: .8rem; line-height: 1.6; color: var(--muted); }
+.pill { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; padding: 5px 7px; color: #cfdfbd; background: #28382b; border: 1px solid #3d4d38; border-radius: 4px; white-space: nowrap; }
+.text-button { background: none; border: 0; color: #c1d0d9; padding: 5px 0; font-size: .875rem; }
+.text-button:hover:not(:disabled) { color: var(--green); }
+.primary, .secondary, .play-button { padding: 11px 15px; border-radius: 6px; font-size: .875rem; font-weight: 550; }
+.primary, .play-button { color: #1c2a15; background: var(--green); border: 1px solid var(--green); }
+.primary:hover:not(:disabled), .play-button:hover:not(:disabled) { background: #dcff9d; }
+.secondary { background: #1b2a34; border: 1px solid #3a505e; color: #d7e3eb; }
+.secondary:hover:not(:disabled) { border-color: #9eb4c1; }
+.icon-button { width: 36px; height: 36px; font-size: 24px; border: 1px solid #3b505d; border-radius: 6px; color: #d6e0e6; background: #1d2b35; }
+label { display: block; font-size: .875rem; color: #c3d0d8; margin: 0 0 8px; }
+select, input[type=number], input[type=time] { width: 100%; min-height: 42px; padding: 10px 12px; color: #e6eef3; background: #1e2c36; border: 1px solid #394d5a; border-radius: 6px; font-size: .875rem; }
+select { appearance: none; padding-right: 30px; background-repeat: no-repeat; background-position: right 11px center; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23a5b5c0' stroke-width='1.5'/%3E%3C/svg%3E"); }
+input[type=range] { width: 100%; accent-color: var(--green); margin: 12px 0 0; }
+input[type=checkbox] { width: 17px; height: 17px; flex: 0 0 17px; accent-color: var(--green); margin: 2px 0 0; }
+.check-row { display: flex; align-items: flex-start; gap: 11px; line-height: 1.45; margin: 18px 0; }
+.check-row small { display: block; margin-top: 4px; font-size: .75rem; color: var(--muted); }
+.form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 18px 0; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.section-heading .eyebrow + h2 { margin-top: 7px; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 11px; padding: 23px; min-width: 0; }
+.error { border: 1px solid #955248; border-radius: 8px; background: #392723; color: #ffd5c8; padding: 15px 20px; display: flex; justify-content: space-between; gap: 20px; margin-bottom: 20px; font-size: .9rem; }
+.error button { white-space: nowrap; color: #ffe3d7; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+dialog { max-width: 680px; max-height: 85vh; background: #17252f; color: #e6eef3; border: 1px solid #455e6d; border-radius: 12px; padding: 30px; }
+dialog::backdrop { background: #03090cc9; backdrop-filter: blur(4px); }
+dialog h2 { font-size: 1.6rem; margin-bottom: 18px; }
+dialog p, dialog li { font-size: .95rem; line-height: 1.7; color: #b6c8d3; }
+dialog li { margin-bottom: 12px; }
+dialog strong { color: #edf4f7; }
+dialog ul { padding-left: 22px; }
+dialog .help { margin-top: 20px; font-size: .8rem; }

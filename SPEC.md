@@ -94,5 +94,47 @@ Generated deterministically via `benchmarks/generator.py` and loaded via `benchm
 CORS enabled for `http://localhost:5173`.
 - `GET /api/health` — Service health check.
 - `GET /api/scenarios` — Lists available scenarios and summary statistics.
+- `GET /api/scenarios/{scenario_name}` — Returns the scenario's initial stations, edges and fleet without running an optimizer; unknown names return 404.
 - `POST /api/simulate` — Executes simulation for chosen scenario, algorithm, seed, `is_weekend`, `use_mlp_forecast`, `battery_swapping`, and `surge_events`; returns full tick snapshots, metrics, and convergence history.
 - `GET /api/compare/{scenario}` — Runs and compares `none`, `greedy`, `sa`, and `aco` on the requested scenario.
+
+### 3.3 Rome Road Adapter
+
+`benchmarks/rome.json` adds a 24-station, 240-scooter, three-van scenario. The
+service area is central Rome (longitude 12.435–12.555, latitude 41.855–41.945).
+The source is the initial prototype's OpenStreetMap driving extract with 10,616
+nodes and 20,534 directed edges; demand and hub locations remain synthetic.
+
+The simulator still consumes an undirected station graph. The adapter therefore
+treats OSM roads as bidirectional, chooses the shortest parallel connection, and
+computes a complete metric graph between stations. Road weights are bounded by
+projected polyline lengths so the Euclidean A* heuristic remains admissible.
+A 0.1-metre margin per station edge makes direct station pairs win equal-road-
+distance ties against routing through another station. Both orientations of
+each pair's geometry are stored in `frontend/public/data/rome-map.json`.
+
+The browser converts the backend's straight station-edge progress into distance
+along that pair's road geometry. This is snapshot visualization, not a second
+simulation. One-way restrictions, traffic and access schedules are not modeled.
+The original `Scenario` and optimizer contracts are unchanged. Road source,
+license, processing assumptions and regeneration are documented in `data/README.md`.
+
+### 3.4 Frontend
+
+The TypeScript/Vite frontend provides the Rome map and schematic views for the
+original benchmarks. Users choose an algorithm, seed, weekday/weekend, MLP mode,
+battery-swapping mode and an optional surge. Simulation requests go to the
+existing FastAPI backend. A comparison runs all four strategies with the same
+configuration, including surge events, via sequential `POST /api/simulate` calls.
+
+Playback is local replay of returned snapshots. Each snapshot represents the
+end of its tick: tick 0 ends at 00:15 and tick 95 ends at 24:00. Live cards and
+station/van details follow the selected tick; the comparison table always shows
+full-day totals. Convergence plots show the optimizer's selected planning window
+and route-score proxy, not a full-day utility trajectory. Export includes full
+backend results and road provenance. Configuration changes invalidate results;
+cancelled or stale requests cannot populate a newer experiment.
+
+The UI identifies synthetic demand, undirected road assumptions, and the MLP's
+model-generated training targets. It does not imply training on historical trips
+or that disabling MLP removes analytical demand knowledge.

@@ -1,14 +1,39 @@
+x-development: &development
+  build: .
+  volumes:
+    - .:/workspace
+    - venv_data:/opt/venv
+  environment:
+    UV_PROJECT_ENVIRONMENT: /opt/venv
+
 services:
   dev:
-    build: .
-    volumes:
-      - .:/workspace
-      - venv_data:/opt/venv
-    environment:
-      - UV_PROJECT_ENVIRONMENT=/opt/venv
+    <<: *development
     ports:
-      - "8000:8000"
-      - "5173:5173"
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:5173:5173"
+  api:
+    <<: *development
+    command: uv run --frozen uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 120s
+  frontend:
+    <<: *development
+    environment:
+      UV_PROJECT_ENVIRONMENT: /opt/venv
+      API_PROXY_TARGET: http://api:8000
+    command: sh -c "cd frontend && pnpm install --frozen-lockfile && pnpm dev"
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   venv_data:

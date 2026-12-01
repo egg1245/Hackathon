@@ -1,0 +1,1625 @@
+{
+  "name": "rome",
+  "description": "Central Rome: real OSM roads, 24 synthetic hubs, undirected routing.",
+  "stations": [
+    {
+      "id": "S01",
+      "name": "Prati",
+      "x": -2.475841,
+      "y": 1.601004,
+      "zone_type": "residential",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S02",
+      "name": "Ottaviano",
+      "x": -2.646219,
+      "y": 1.04574,
+      "zone_type": "transit_hub",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S03",
+      "name": "Piazza del Popolo",
+      "x": -1.14244,
+      "y": 1.089711,
+      "zone_type": "leisure",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S04",
+      "name": "Flaminio",
+      "x": -1.594404,
+      "y": 2.88252,
+      "zone_type": "residential",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S05",
+      "name": "Parioli",
+      "x": 0.252954,
+      "y": 3.197778,
+      "zone_type": "residential",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S06",
+      "name": "Pinciano",
+      "x": 0.57927,
+      "y": 2.024688,
+      "zone_type": "business",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S07",
+      "name": "Piazza di Spagna",
+      "x": -0.551552,
+      "y": 0.60469,
+      "zone_type": "leisure",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S08",
+      "name": "Repubblica",
+      "x": 0.520845,
+      "y": 0.27407,
+      "zone_type": "business",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S09",
+      "name": "Termini",
+      "x": 0.814796,
+      "y": 0.092284,
+      "zone_type": "transit_hub",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S10",
+      "name": "Tiburtina",
+      "x": 3.251797,
+      "y": 1.173647,
+      "zone_type": "transit_hub",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S11",
+      "name": "San Lorenzo",
+      "x": 2.211684,
+      "y": -0.143046,
+      "zone_type": "residential",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S12",
+      "name": "Pigneto",
+      "x": 3.128308,
+      "y": -1.194241,
+      "zone_type": "residential",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S13",
+      "name": "San Giovanni",
+      "x": 1.607682,
+      "y": -1.619483,
+      "zone_type": "transit_hub",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S14",
+      "name": "Appio Latino",
+      "x": 2.812365,
+      "y": -2.908903,
+      "zone_type": "residential",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S15",
+      "name": "Garbatella",
+      "x": -0.079338,
+      "y": -4.053273,
+      "zone_type": "residential",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S16",
+      "name": "Ostiense depot",
+      "x": -0.703589,
+      "y": -3.200227,
+      "zone_type": "service_hub",
+      "capacity": 72,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S17",
+      "name": "Piramide",
+      "x": -0.715872,
+      "y": -2.705299,
+      "zone_type": "transit_hub",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S18",
+      "name": "Testaccio",
+      "x": -1.258211,
+      "y": -2.332599,
+      "zone_type": "residential",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S19",
+      "name": "Trastevere",
+      "x": -1.726524,
+      "y": -1.141809,
+      "zone_type": "leisure",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S20",
+      "name": "Monteverde depot",
+      "x": -3.032289,
+      "y": -2.702627,
+      "zone_type": "service_hub",
+      "capacity": 72,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S21",
+      "name": "San Pietro",
+      "x": -3.007724,
+      "y": -0.173993,
+      "zone_type": "leisure",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S22",
+      "name": "Piazza Navona",
+      "x": -1.477056,
+      "y": -0.253364,
+      "zone_type": "leisure",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S23",
+      "name": "Piazza Venezia",
+      "x": -0.656783,
+      "y": -0.565617,
+      "zone_type": "business",
+      "capacity": 30,
+      "initial_scooters": 10
+    },
+    {
+      "id": "S24",
+      "name": "Colosseo",
+      "x": 0.245567,
+      "y": -0.963809,
+      "zone_type": "leisure",
+      "capacity": 30,
+      "initial_scooters": 10
+    }
+  ],
+  "edges": [
+    {
+      "source": "S01",
+      "target": "S02",
+      "distance_km": 0.679986
+    },
+    {
+      "source": "S01",
+      "target": "S03",
+      "distance_km": 1.861656
+    },
+    {
+      "source": "S01",
+      "target": "S04",
+      "distance_km": 2.116315
+    },
+    {
+      "source": "S01",
+      "target": "S05",
+      "distance_km": 3.9464940000000004
+    },
+    {
+      "source": "S01",
+      "target": "S06",
+      "distance_km": 3.7458060000000004
+    },
+    {
+      "source": "S01",
+      "target": "S07",
+      "distance_km": 3.004089
+    },
+    {
+      "source": "S01",
+      "target": "S08",
+      "distance_km": 4.192959
+    },
+    {
+      "source": "S01",
+      "target": "S09",
+      "distance_km": 4.54698
+    },
+    {
+      "source": "S01",
+      "target": "S10",
+      "distance_km": 6.819424
+    },
+    {
+      "source": "S01",
+      "target": "S11",
+      "distance_km": 6.320437
+    },
+    {
+      "source": "S01",
+      "target": "S12",
+      "distance_km": 7.406963999999999
+    },
+    {
+      "source": "S01",
+      "target": "S13",
+      "distance_km": 6.199034999999999
+    },
+    {
+      "source": "S01",
+      "target": "S14",
+      "distance_km": 8.021897
+    },
+    {
+      "source": "S01",
+      "target": "S15",
+      "distance_km": 7.190970999999999
+    },
+    {
+      "source": "S01",
+      "target": "S16",
+      "distance_km": 5.814405
+    },
+    {
+      "source": "S01",
+      "target": "S17",
+      "distance_km": 5.249846
+    },
+    {
+      "source": "S01",
+      "target": "S18",
+      "distance_km": 4.821041999999999
+    },
+    {
+      "source": "S01",
+      "target": "S19",
+      "distance_km": 3.0728760000000004
+    },
+    {
+      "source": "S01",
+      "target": "S20",
+      "distance_km": 5.321441999999999
+    },
+    {
+      "source": "S01",
+      "target": "S21",
+      "distance_km": 2.8092710000000003
+    },
+    {
+      "source": "S01",
+      "target": "S22",
+      "distance_km": 2.436064
+    },
+    {
+      "source": "S01",
+      "target": "S23",
+      "distance_km": 3.414978
+    },
+    {
+      "source": "S01",
+      "target": "S24",
+      "distance_km": 4.592061
+    },
+    {
+      "source": "S02",
+      "target": "S03",
+      "distance_km": 1.800273
+    },
+    {
+      "source": "S02",
+      "target": "S04",
+      "distance_km": 2.678099
+    },
+    {
+      "source": "S02",
+      "target": "S05",
+      "distance_km": 4.508277
+    },
+    {
+      "source": "S02",
+      "target": "S06",
+      "distance_km": 4.307589999999999
+    },
+    {
+      "source": "S02",
+      "target": "S07",
+      "distance_km": 2.84112
+    },
+    {
+      "source": "S02",
+      "target": "S08",
+      "distance_km": 4.02999
+    },
+    {
+      "source": "S02",
+      "target": "S09",
+      "distance_km": 4.384011999999999
+    },
+    {
+      "source": "S02",
+      "target": "S10",
+      "distance_km": 6.914839
+    },
+    {
+      "source": "S02",
+      "target": "S11",
+      "distance_km": 6.157468
+    },
+    {
+      "source": "S02",
+      "target": "S12",
+      "distance_km": 7.243995
+    },
+    {
+      "source": "S02",
+      "target": "S13",
+      "distance_km": 5.912502
+    },
+    {
+      "source": "S02",
+      "target": "S14",
+      "distance_km": 7.742147999999999
+    },
+    {
+      "source": "S02",
+      "target": "S15",
+      "distance_km": 6.798112
+    },
+    {
+      "source": "S02",
+      "target": "S16",
+      "distance_km": 5.421546
+    },
+    {
+      "source": "S02",
+      "target": "S17",
+      "distance_km": 4.856987
+    },
+    {
+      "source": "S02",
+      "target": "S18",
+      "distance_km": 4.428183
+    },
+    {
+      "source": "S02",
+      "target": "S19",
+      "distance_km": 2.6800170000000003
+    },
+    {
+      "source": "S02",
+      "target": "S20",
+      "distance_km": 4.928582
+    },
+    {
+      "source": "S02",
+      "target": "S21",
+      "distance_km": 2.416411
+    },
+    {
+      "source": "S02",
+      "target": "S22",
+      "distance_km": 2.046208
+    },
+    {
+      "source": "S02",
+      "target": "S23",
+      "distance_km": 3.022475
+    },
+    {
+      "source": "S02",
+      "target": "S24",
+      "distance_km": 4.280886
+    },
+    {
+      "source": "S03",
+      "target": "S04",
+      "distance_km": 2.0679420000000004
+    },
+    {
+      "source": "S03",
+      "target": "S05",
+      "distance_km": 3.7983580000000003
+    },
+    {
+      "source": "S03",
+      "target": "S06",
+      "distance_km": 3.028941
+    },
+    {
+      "source": "S03",
+      "target": "S07",
+      "distance_km": 1.202208
+    },
+    {
+      "source": "S03",
+      "target": "S08",
+      "distance_km": 2.3910780000000003
+    },
+    {
+      "source": "S03",
+      "target": "S09",
+      "distance_km": 2.7451000000000003
+    },
+    {
+      "source": "S03",
+      "target": "S10",
+      "distance_km": 5.485346
+    },
+    {
+      "source": "S03",
+      "target": "S11",
+      "distance_km": 4.518555999999999
+    },
+    {
+      "source": "S03",
+      "target": "S12",
+      "distance_km": 5.605083
+    },
+    {
+      "source": "S03",
+      "target": "S13",
+      "distance_km": 4.397154
+    },
+    {
+      "source": "S03",
+      "target": "S14",
+      "distance_km": 6.220015999999999
+    },
+    {
+      "source": "S03",
+      "target": "S15",
+      "distance_km": 6.38016
+    },
+    {
+      "source": "S03",
+      "target": "S16",
+      "distance_km": 5.003594
+    },
+    {
+      "source": "S03",
+      "target": "S17",
+      "distance_km": 4.429524
+    },
+    {
+      "source": "S03",
+      "target": "S18",
+      "distance_km": 4.1207139999999995
+    },
+    {
+      "source": "S03",
+      "target": "S19",
+      "distance_km": 3.0712550000000003
+    },
+    {
+      "source": "S03",
+      "target": "S20",
+      "distance_km": 5.372376
+    },
+    {
+      "source": "S03",
+      "target": "S21",
+      "distance_km": 2.860205
+    },
+    {
+      "source": "S03",
+      "target": "S22",
+      "distance_km": 1.532656
+    },
+    {
+      "source": "S03",
+      "target": "S23",
+      "distance_km": 2.0249650000000003
+    },
+    {
+      "source": "S03",
+      "target": "S24",
+      "distance_km": 2.8801550000000002
+    },
+    {
+      "source": "S04",
+      "target": "S05",
+      "distance_km": 2.7211860000000003
+    },
+    {
+      "source": "S04",
+      "target": "S06",
+      "distance_km": 3.053583
+    },
+    {
+      "source": "S04",
+      "target": "S07",
+      "distance_km": 3.2700500000000003
+    },
+    {
+      "source": "S04",
+      "target": "S08",
+      "distance_km": 4.326131
+    },
+    {
+      "source": "S04",
+      "target": "S09",
+      "distance_km": 4.680152
+    },
+    {
+      "source": "S04",
+      "target": "S10",
+      "distance_km": 6.192495999999999
+    },
+    {
+      "source": "S04",
+      "target": "S11",
+      "distance_km": 6.0668239999999996
+    },
+    {
+      "source": "S04",
+      "target": "S12",
+      "distance_km": 7.672924999999999
+    },
+    {
+      "source": "S04",
+      "target": "S13",
+      "distance_km": 6.464996999999999
+    },
+    {
+      "source": "S04",
+      "target": "S14",
+      "distance_km": 8.287858
+    },
+    {
+      "source": "S04",
+      "target": "S15",
+      "distance_km": 8.352183
+    },
+    {
+      "source": "S04",
+      "target": "S16",
+      "distance_km": 6.975617
+    },
+    {
+      "source": "S04",
+      "target": "S17",
+      "distance_km": 6.401547
+    },
+    {
+      "source": "S04",
+      "target": "S18",
+      "distance_km": 6.092737
+    },
+    {
+      "source": "S04",
+      "target": "S19",
+      "distance_km": 4.918887
+    },
+    {
+      "source": "S04",
+      "target": "S20",
+      "distance_km": 7.219556
+    },
+    {
+      "source": "S04",
+      "target": "S21",
+      "distance_km": 4.7073849999999995
+    },
+    {
+      "source": "S04",
+      "target": "S22",
+      "distance_km": 3.4625500000000002
+    },
+    {
+      "source": "S04",
+      "target": "S23",
+      "distance_km": 3.9969880000000004
+    },
+    {
+      "source": "S04",
+      "target": "S24",
+      "distance_km": 4.947997
+    },
+    {
+      "source": "S05",
+      "target": "S06",
+      "distance_km": 1.35476
+    },
+    {
+      "source": "S05",
+      "target": "S07",
+      "distance_km": 3.473567
+    },
+    {
+      "source": "S05",
+      "target": "S08",
+      "distance_km": 3.2117030000000004
+    },
+    {
+      "source": "S05",
+      "target": "S09",
+      "distance_km": 3.565725
+    },
+    {
+      "source": "S05",
+      "target": "S10",
+      "distance_km": 4.427763
+    },
+    {
+      "source": "S05",
+      "target": "S11",
+      "distance_km": 4.347608999999999
+    },
+    {
+      "source": "S05",
+      "target": "S12",
+      "distance_km": 6.286150999999999
+    },
+    {
+      "source": "S05",
+      "target": "S13",
+      "distance_km": 5.555588
+    },
+    {
+      "source": "S05",
+      "target": "S14",
+      "distance_km": 7.37845
+    },
+    {
+      "source": "S05",
+      "target": "S15",
+      "distance_km": 8.533956
+    },
+    {
+      "source": "S05",
+      "target": "S16",
+      "distance_km": 7.490393
+    },
+    {
+      "source": "S05",
+      "target": "S17",
+      "distance_km": 6.916322999999999
+    },
+    {
+      "source": "S05",
+      "target": "S18",
+      "distance_km": 6.607513
+    },
+    {
+      "source": "S05",
+      "target": "S19",
+      "distance_km": 6.094386999999999
+    },
+    {
+      "source": "S05",
+      "target": "S20",
+      "distance_km": 8.65536
+    },
+    {
+      "source": "S05",
+      "target": "S21",
+      "distance_km": 6.333552
+    },
+    {
+      "source": "S05",
+      "target": "S22",
+      "distance_km": 4.959938999999999
+    },
+    {
+      "source": "S05",
+      "target": "S23",
+      "distance_km": 4.511763999999999
+    },
+    {
+      "source": "S05",
+      "target": "S24",
+      "distance_km": 4.732866
+    },
+    {
+      "source": "S06",
+      "target": "S07",
+      "distance_km": 2.3128300000000004
+    },
+    {
+      "source": "S06",
+      "target": "S08",
+      "distance_km": 2.014273
+    },
+    {
+      "source": "S06",
+      "target": "S09",
+      "distance_km": 2.239081
+    },
+    {
+      "source": "S06",
+      "target": "S10",
+      "distance_km": 3.270982
+    },
+    {
+      "source": "S06",
+      "target": "S11",
+      "distance_km": 3.164909
+    },
+    {
+      "source": "S06",
+      "target": "S12",
+      "distance_km": 4.931490999999999
+    },
+    {
+      "source": "S06",
+      "target": "S13",
+      "distance_km": 4.358156999999999
+    },
+    {
+      "source": "S06",
+      "target": "S14",
+      "distance_km": 6.048043
+    },
+    {
+      "source": "S06",
+      "target": "S15",
+      "distance_km": 7.336526
+    },
+    {
+      "source": "S06",
+      "target": "S16",
+      "distance_km": 6.329657
+    },
+    {
+      "source": "S06",
+      "target": "S17",
+      "distance_km": 5.755586999999999
+    },
+    {
+      "source": "S06",
+      "target": "S18",
+      "distance_km": 5.446776
+    },
+    {
+      "source": "S06",
+      "target": "S19",
+      "distance_km": 4.93365
+    },
+    {
+      "source": "S06",
+      "target": "S20",
+      "distance_km": 7.494624
+    },
+    {
+      "source": "S06",
+      "target": "S21",
+      "distance_km": 5.172815
+    },
+    {
+      "source": "S06",
+      "target": "S22",
+      "distance_km": 3.7992030000000003
+    },
+    {
+      "source": "S06",
+      "target": "S23",
+      "distance_km": 3.351027
+    },
+    {
+      "source": "S06",
+      "target": "S24",
+      "distance_km": 3.535435
+    },
+    {
+      "source": "S07",
+      "target": "S08",
+      "distance_km": 1.447154
+    },
+    {
+      "source": "S07",
+      "target": "S09",
+      "distance_km": 1.8011759999999999
+    },
+    {
+      "source": "S07",
+      "target": "S10",
+      "distance_km": 4.541422
+    },
+    {
+      "source": "S07",
+      "target": "S11",
+      "distance_km": 3.5746320000000003
+    },
+    {
+      "source": "S07",
+      "target": "S12",
+      "distance_km": 4.661159
+    },
+    {
+      "source": "S07",
+      "target": "S13",
+      "distance_km": 3.453231
+    },
+    {
+      "source": "S07",
+      "target": "S14",
+      "distance_km": 5.276091999999999
+    },
+    {
+      "source": "S07",
+      "target": "S15",
+      "distance_km": 5.743964
+    },
+    {
+      "source": "S07",
+      "target": "S16",
+      "distance_km": 4.420230999999999
+    },
+    {
+      "source": "S07",
+      "target": "S17",
+      "distance_km": 3.8461610000000004
+    },
+    {
+      "source": "S07",
+      "target": "S18",
+      "distance_km": 3.537351
+    },
+    {
+      "source": "S07",
+      "target": "S19",
+      "distance_km": 3.0242250000000004
+    },
+    {
+      "source": "S07",
+      "target": "S20",
+      "distance_km": 5.585198
+    },
+    {
+      "source": "S07",
+      "target": "S21",
+      "distance_km": 3.1672360000000004
+    },
+    {
+      "source": "S07",
+      "target": "S22",
+      "distance_km": 1.793623
+    },
+    {
+      "source": "S07",
+      "target": "S23",
+      "distance_km": 1.441602
+    },
+    {
+      "source": "S07",
+      "target": "S24",
+      "distance_km": 1.936231
+    },
+    {
+      "source": "S08",
+      "target": "S09",
+      "distance_km": 0.377465
+    },
+    {
+      "source": "S08",
+      "target": "S10",
+      "distance_km": 3.302115
+    },
+    {
+      "source": "S08",
+      "target": "S11",
+      "distance_km": 2.150922
+    },
+    {
+      "source": "S08",
+      "target": "S12",
+      "distance_km": 3.483363
+    },
+    {
+      "source": "S08",
+      "target": "S13",
+      "distance_km": 2.414368
+    },
+    {
+      "source": "S08",
+      "target": "S14",
+      "distance_km": 4.237229999999999
+    },
+    {
+      "source": "S08",
+      "target": "S15",
+      "distance_km": 5.392736
+    },
+    {
+      "source": "S08",
+      "target": "S16",
+      "distance_km": 4.461732
+    },
+    {
+      "source": "S08",
+      "target": "S17",
+      "distance_km": 3.8876630000000003
+    },
+    {
+      "source": "S08",
+      "target": "S18",
+      "distance_km": 3.785102
+    },
+    {
+      "source": "S08",
+      "target": "S19",
+      "distance_km": 3.271976
+    },
+    {
+      "source": "S08",
+      "target": "S20",
+      "distance_km": 5.832949
+    },
+    {
+      "source": "S08",
+      "target": "S21",
+      "distance_km": 4.226795
+    },
+    {
+      "source": "S08",
+      "target": "S22",
+      "distance_km": 2.3904150000000004
+    },
+    {
+      "source": "S08",
+      "target": "S23",
+      "distance_km": 1.6893529999999999
+    },
+    {
+      "source": "S08",
+      "target": "S24",
+      "distance_km": 1.591646
+    },
+    {
+      "source": "S09",
+      "target": "S10",
+      "distance_km": 3.25599
+    },
+    {
+      "source": "S09",
+      "target": "S11",
+      "distance_km": 1.9635
+    },
+    {
+      "source": "S09",
+      "target": "S12",
+      "distance_km": 3.1059970000000003
+    },
+    {
+      "source": "S09",
+      "target": "S13",
+      "distance_km": 2.170007
+    },
+    {
+      "source": "S09",
+      "target": "S14",
+      "distance_km": 3.9928690000000002
+    },
+    {
+      "source": "S09",
+      "target": "S15",
+      "distance_km": 5.157541999999999
+    },
+    {
+      "source": "S09",
+      "target": "S16",
+      "distance_km": 4.322024
+    },
+    {
+      "source": "S09",
+      "target": "S17",
+      "distance_km": 3.747955
+    },
+    {
+      "source": "S09",
+      "target": "S18",
+      "distance_km": 4.038442
+    },
+    {
+      "source": "S09",
+      "target": "S19",
+      "distance_km": 3.525316
+    },
+    {
+      "source": "S09",
+      "target": "S20",
+      "distance_km": 6.08629
+    },
+    {
+      "source": "S09",
+      "target": "S21",
+      "distance_km": 4.480136
+    },
+    {
+      "source": "S09",
+      "target": "S22",
+      "distance_km": 2.643755
+    },
+    {
+      "source": "S09",
+      "target": "S23",
+      "distance_km": 1.942693
+    },
+    {
+      "source": "S09",
+      "target": "S24",
+      "distance_km": 1.451938
+    },
+    {
+      "source": "S10",
+      "target": "S11",
+      "distance_km": 1.946415
+    },
+    {
+      "source": "S10",
+      "target": "S12",
+      "distance_km": 3.765832
+    },
+    {
+      "source": "S10",
+      "target": "S13",
+      "distance_km": 3.8934930000000003
+    },
+    {
+      "source": "S10",
+      "target": "S14",
+      "distance_km": 5.270231
+    },
+    {
+      "source": "S10",
+      "target": "S15",
+      "distance_km": 7.26038
+    },
+    {
+      "source": "S10",
+      "target": "S16",
+      "distance_km": 7.071529
+    },
+    {
+      "source": "S10",
+      "target": "S17",
+      "distance_km": 6.497459
+    },
+    {
+      "source": "S10",
+      "target": "S18",
+      "distance_km": 6.833273
+    },
+    {
+      "source": "S10",
+      "target": "S19",
+      "distance_km": 6.5739909999999995
+    },
+    {
+      "source": "S10",
+      "target": "S20",
+      "distance_km": 9.134965
+    },
+    {
+      "source": "S10",
+      "target": "S21",
+      "distance_km": 7.401407
+    },
+    {
+      "source": "S10",
+      "target": "S22",
+      "distance_km": 5.69243
+    },
+    {
+      "source": "S10",
+      "target": "S23",
+      "distance_km": 4.991368
+    },
+    {
+      "source": "S10",
+      "target": "S24",
+      "distance_km": 4.3695949999999995
+    },
+    {
+      "source": "S11",
+      "target": "S12",
+      "distance_km": 2.1911240000000003
+    },
+    {
+      "source": "S11",
+      "target": "S13",
+      "distance_km": 2.027921
+    },
+    {
+      "source": "S11",
+      "target": "S14",
+      "distance_km": 3.362854
+    },
+    {
+      "source": "S11",
+      "target": "S15",
+      "distance_km": 5.422238999999999
+    },
+    {
+      "source": "S11",
+      "target": "S16",
+      "distance_km": 5.2537769999999995
+    },
+    {
+      "source": "S11",
+      "target": "S17",
+      "distance_km": 4.679707
+    },
+    {
+      "source": "S11",
+      "target": "S18",
+      "distance_km": 5.0155199999999995
+    },
+    {
+      "source": "S11",
+      "target": "S19",
+      "distance_km": 5.2351469999999996
+    },
+    {
+      "source": "S11",
+      "target": "S20",
+      "distance_km": 7.448875999999999
+    },
+    {
+      "source": "S11",
+      "target": "S21",
+      "distance_km": 6.189966
+    },
+    {
+      "source": "S11",
+      "target": "S22",
+      "distance_km": 4.353586
+    },
+    {
+      "source": "S11",
+      "target": "S23",
+      "distance_km": 3.652524
+    },
+    {
+      "source": "S11",
+      "target": "S24",
+      "distance_km": 2.570298
+    },
+    {
+      "source": "S12",
+      "target": "S13",
+      "distance_km": 2.0021780000000002
+    },
+    {
+      "source": "S12",
+      "target": "S14",
+      "distance_km": 2.7034640000000003
+    },
+    {
+      "source": "S12",
+      "target": "S15",
+      "distance_km": 5.493277
+    },
+    {
+      "source": "S12",
+      "target": "S16",
+      "distance_km": 5.712095
+    },
+    {
+      "source": "S12",
+      "target": "S17",
+      "distance_km": 5.138026
+    },
+    {
+      "source": "S12",
+      "target": "S18",
+      "distance_km": 5.666611
+    },
+    {
+      "source": "S12",
+      "target": "S19",
+      "distance_km": 6.226254
+    },
+    {
+      "source": "S12",
+      "target": "S20",
+      "distance_km": 8.099967
+    },
+    {
+      "source": "S12",
+      "target": "S21",
+      "distance_km": 7.191636
+    },
+    {
+      "source": "S12",
+      "target": "S22",
+      "distance_km": 5.355255
+    },
+    {
+      "source": "S12",
+      "target": "S23",
+      "distance_km": 4.654192999999999
+    },
+    {
+      "source": "S12",
+      "target": "S24",
+      "distance_km": 3.3518820000000003
+    },
+    {
+      "source": "S13",
+      "target": "S14",
+      "distance_km": 1.845532
+    },
+    {
+      "source": "S13",
+      "target": "S15",
+      "distance_km": 3.5821020000000003
+    },
+    {
+      "source": "S13",
+      "target": "S16",
+      "distance_km": 3.7100180000000003
+    },
+    {
+      "source": "S13",
+      "target": "S17",
+      "distance_km": 3.1359480000000004
+    },
+    {
+      "source": "S13",
+      "target": "S18",
+      "distance_km": 3.7744030000000004
+    },
+    {
+      "source": "S13",
+      "target": "S19",
+      "distance_km": 4.334045
+    },
+    {
+      "source": "S13",
+      "target": "S20",
+      "distance_km": 6.207758999999999
+    },
+    {
+      "source": "S13",
+      "target": "S21",
+      "distance_km": 5.737899
+    },
+    {
+      "source": "S13",
+      "target": "S22",
+      "distance_km": 3.9015190000000004
+    },
+    {
+      "source": "S13",
+      "target": "S23",
+      "distance_km": 3.2004560000000004
+    },
+    {
+      "source": "S13",
+      "target": "S24",
+      "distance_km": 1.631716
+    },
+    {
+      "source": "S14",
+      "target": "S15",
+      "distance_km": 3.998139
+    },
+    {
+      "source": "S14",
+      "target": "S16",
+      "distance_km": 4.537171
+    },
+    {
+      "source": "S14",
+      "target": "S17",
+      "distance_km": 4.0939879999999995
+    },
+    {
+      "source": "S14",
+      "target": "S18",
+      "distance_km": 4.9004129999999995
+    },
+    {
+      "source": "S14",
+      "target": "S19",
+      "distance_km": 5.678974999999999
+    },
+    {
+      "source": "S14",
+      "target": "S20",
+      "distance_km": 7.046117
+    },
+    {
+      "source": "S14",
+      "target": "S21",
+      "distance_km": 7.499317
+    },
+    {
+      "source": "S14",
+      "target": "S22",
+      "distance_km": 5.731164
+    },
+    {
+      "source": "S14",
+      "target": "S23",
+      "distance_km": 5.019055
+    },
+    {
+      "source": "S14",
+      "target": "S24",
+      "distance_km": 3.4613620000000003
+    },
+    {
+      "source": "S15",
+      "target": "S16",
+      "distance_km": 1.557763
+    },
+    {
+      "source": "S15",
+      "target": "S17",
+      "distance_km": 1.990526
+    },
+    {
+      "source": "S15",
+      "target": "S18",
+      "distance_km": 2.4944620000000004
+    },
+    {
+      "source": "S15",
+      "target": "S19",
+      "distance_km": 4.118195
+    },
+    {
+      "source": "S15",
+      "target": "S20",
+      "distance_km": 4.216495
+    },
+    {
+      "source": "S15",
+      "target": "S21",
+      "distance_km": 6.346292
+    },
+    {
+      "source": "S15",
+      "target": "S22",
+      "distance_km": 5.119015
+    },
+    {
+      "source": "S15",
+      "target": "S23",
+      "distance_km": 4.355295
+    },
+    {
+      "source": "S15",
+      "target": "S24",
+      "distance_km": 3.807833
+    },
+    {
+      "source": "S16",
+      "target": "S17",
+      "distance_km": 0.613961
+    },
+    {
+      "source": "S16",
+      "target": "S18",
+      "distance_km": 1.160708
+    },
+    {
+      "source": "S16",
+      "target": "S19",
+      "distance_km": 2.741629
+    },
+    {
+      "source": "S16",
+      "target": "S20",
+      "distance_km": 2.9315520000000004
+    },
+    {
+      "source": "S16",
+      "target": "S21",
+      "distance_km": 4.969726
+    },
+    {
+      "source": "S16",
+      "target": "S22",
+      "distance_km": 3.742449
+    },
+    {
+      "source": "S16",
+      "target": "S23",
+      "distance_km": 2.9787290000000004
+    },
+    {
+      "source": "S16",
+      "target": "S24",
+      "distance_km": 2.8701860000000003
+    },
+    {
+      "source": "S17",
+      "target": "S18",
+      "distance_km": 0.866978
+    },
+    {
+      "source": "S17",
+      "target": "S19",
+      "distance_km": 2.17707
+    },
+    {
+      "source": "S17",
+      "target": "S20",
+      "distance_km": 3.122907
+    },
+    {
+      "source": "S17",
+      "target": "S21",
+      "distance_km": 4.405167
+    },
+    {
+      "source": "S17",
+      "target": "S22",
+      "distance_km": 3.17789
+    },
+    {
+      "source": "S17",
+      "target": "S23",
+      "distance_km": 2.4046600000000002
+    },
+    {
+      "source": "S17",
+      "target": "S24",
+      "distance_km": 2.296117
+    },
+    {
+      "source": "S18",
+      "target": "S19",
+      "distance_km": 1.748266
+    },
+    {
+      "source": "S18",
+      "target": "S20",
+      "distance_km": 2.5591830000000004
+    },
+    {
+      "source": "S18",
+      "target": "S21",
+      "distance_km": 3.9763640000000002
+    },
+    {
+      "source": "S18",
+      "target": "S22",
+      "distance_km": 2.749086
+    },
+    {
+      "source": "S18",
+      "target": "S23",
+      "distance_km": 2.0958490000000003
+    },
+    {
+      "source": "S18",
+      "target": "S24",
+      "distance_km": 2.6193910000000002
+    },
+    {
+      "source": "S19",
+      "target": "S20",
+      "distance_km": 2.884977
+    },
+    {
+      "source": "S19",
+      "target": "S21",
+      "distance_km": 2.228197
+    },
+    {
+      "source": "S19",
+      "target": "S22",
+      "distance_km": 1.761526
+    },
+    {
+      "source": "S19",
+      "target": "S23",
+      "distance_km": 1.708471
+    },
+    {
+      "source": "S19",
+      "target": "S24",
+      "distance_km": 3.151463
+    },
+    {
+      "source": "S20",
+      "target": "S21",
+      "distance_km": 3.223678
+    },
+    {
+      "source": "S20",
+      "target": "S22",
+      "distance_km": 4.3225
+    },
+    {
+      "source": "S20",
+      "target": "S23",
+      "distance_km": 4.269444
+    },
+    {
+      "source": "S20",
+      "target": "S24",
+      "distance_km": 5.052747
+    },
+    {
+      "source": "S21",
+      "target": "S22",
+      "distance_km": 1.916024
+    },
+    {
+      "source": "S21",
+      "target": "S23",
+      "distance_km": 2.847872
+    },
+    {
+      "source": "S21",
+      "target": "S24",
+      "distance_km": 4.1062829999999995
+    },
+    {
+      "source": "S22",
+      "target": "S23",
+      "distance_km": 1.011492
+    },
+    {
+      "source": "S22",
+      "target": "S24",
+      "distance_km": 2.269902
+    },
+    {
+      "source": "S23",
+      "target": "S24",
+      "distance_km": 1.56884
+    }
+  ],
+  "base_demand_scale": 1.1,
+  "vans": [
+    {
+      "id": "V1",
+      "start_station_id": "S16",
+      "capacity": 16,
+      "speed_kmh": 30.0
+    },
+    {
+      "id": "V2",
+      "start_station_id": "S20",
+      "capacity": 16,
+      "speed_kmh": 30.0
+    },
+    {
+      "id": "V3",
+      "start_station_id": "S09",
+      "capacity": 16,
+      "speed_kmh": 30.0
+    }
+  ]
+}
