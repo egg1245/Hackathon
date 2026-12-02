@@ -4,6 +4,7 @@ services:
     volumes:
       - .:/workspace
       - venv_data:/opt/venv
+      - frontend_dependencies:/workspace/frontend/node_modules
     environment:
       - UV_PROJECT_ENVIRONMENT=/opt/venv
     ports:
@@ -12,3 +13,4 @@ services:
 
 volumes:
   venv_data:
+  frontend_dependencies:

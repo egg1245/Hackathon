@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from bisect import bisect_right
 
 import numpy as np
 
@@ -48,8 +49,9 @@ class AntColonyOptimizer(BaseOptimizer):
         )
         self._max_stops = 5
         n_st = len(scenario.stations)
-        self._n_iters = 14 if n_st <= 25 else 10
-        self._n_ants = 10 if n_st <= 25 else 8
+        # Larger graphs offer more transitions per ant and need a smaller rolling search.
+        self._n_iters = 14 if n_st <= 12 else 8
+        self._n_ants = 10 if n_st <= 12 else 8
         self._best_window_gain = -math.inf
         self._last_empty_tick = -10
 
@@ -80,6 +82,11 @@ class AntColonyOptimizer(BaseOptimizer):
         )
         node_idx = {sid: i for i, sid in enumerate(nodes)}
         tau = np.ones((len(nodes), len(nodes)), dtype=np.float64)
+        depleted = {sid: float(st.depleted_count) for sid, st in state.stations.items()}
+        low = {
+            sid: float(sum(1 for b in st.scooters if 15.0 <= b < 22.0))
+            for sid, st in state.stations.items()
+        }
 
         best_score = 0.0
         best_routes: dict[str, list[StopGene]] = {vid: [] for vid in target_vans}
@@ -91,8 +98,11 @@ class AntColonyOptimizer(BaseOptimizer):
             ant_solutions: list[tuple[float, dict[str, list[StopGene]]]] = []
             iter_best_score = -math.inf
 
+            trails = (tau**self.alpha).tolist()
             for _ in range(self._n_ants):
-                routes = self._construct_ant_routes(target_vans, state, ctx, node_idx, tau)
+                routes = self._construct_ant_routes(
+                    target_vans, state, ctx, node_idx, trails, depleted, low
+                )
                 score, decoded = evaluate_and_decode(
                     routes, state, ctx, self.router, self.config.battery_swapping, target_vans
                 )
@@ -133,16 +143,15 @@ class AntColonyOptimizer(BaseOptimizer):
         state: SimulationStateView,
         ctx: HorizonContext,
         node_idx: dict[str, int],
-        tau: np.ndarray,
+        trails: list[list[float]],
+        depleted: dict[str, float],
+        low: dict[str, float],
     ) -> dict[str, list[StopGene]]:
         """Sample coordinated multi-van tours using P_ij = (tau^a * eta^b) / Z."""
         rem_def = dict(ctx.deficit)
         rem_sur = dict(ctx.surplus)
-        rem_dep = {sid: float(st.depleted_count) for sid, st in state.stations.items()}
-        rem_low = {
-            sid: float(sum(1 for b in st.scooters if 15.0 <= b < 22.0))
-            for sid, st in state.stations.items()
-        }
+        rem_dep = depleted.copy()
+        rem_low = low.copy()
 
         routes: dict[str, list[StopGene]] = {}
         for vid in van_ids:
@@ -154,9 +163,10 @@ class AntColonyOptimizer(BaseOptimizer):
             visited: set[str] = set()
 
             for _ in range(self._max_stops):
-                i_idx = node_idx[curr_sid]
+                trail = trails[node_idx[curr_sid]]
                 cands: list[str] = []
-                weights: list[float] = []
+                cumulative: list[float] = []
+                total = 0.0
                 for sid in ctx.candidate_stations:
                     if sid in visited:
                         continue
@@ -166,17 +176,14 @@ class AntColonyOptimizer(BaseOptimizer):
                     )
                     if eta <= 0.0:
                         continue
-                    j_idx = node_idx[sid]
                     cands.append(sid)
-                    weights.append((float(tau[i_idx, j_idx]) ** self.alpha) * (eta**self.beta))
+                    total += trail[node_idx[sid]] * eta**self.beta
+                    cumulative.append(total)
 
-                if not cands:
+                if total <= 0.0:
                     break
-                w_arr = np.asarray(weights, dtype=np.float64)
-                total_w = float(w_arr.sum())
-                if total_w <= 0.0:
-                    break
-                chosen = cands[int(self._rng.choice(len(cands), p=w_arr / total_w))]
+                index = bisect_right(cumulative, self._rng.random() * total)
+                chosen = cands[min(index, len(cands) - 1)]
                 seq.append(StopGene(chosen, 1.0))
                 visited.add(chosen)
                 curr_sid = chosen

@@ -5,7 +5,7 @@ PATH="/usr/local/bin:$PATH"
 export PATH
 
 run_py() {
-    docker compose run --rm dev sh -c "uv run ruff check . && uv run mypy core algorithms api && uv run pytest -q"
+    docker compose run --rm dev sh -c "uv run ruff check . && uv run mypy --cache-dir /tmp/hackathon-mypy core algorithms api benchmarks/v2 && uv run pytest -q"
 }
 
 run_fe() {

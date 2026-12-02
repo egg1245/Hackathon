@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Симулятор электросамокатов</title>
+  </head>
+  <body>
+    <header>
+      <h1>Симулятор электросамокатов</h1>
+      <a href="./visualizer/">Открыть визуализатор v2</a>
+    </header>
+    <main>
+      <aside class="panel">
+        <h2>Параметры</h2>
+        <form id="config">
+          <label>Сценарий<select name="scenario" required></select></label>
+          <p id="scenario-summary"></p>
+          <label>Алгоритм<select name="algorithm">
+            <option value="none">Без перераспределения</option>
+            <option value="greedy">Жадный</option>
+            <option value="sa" selected>Имитация отжига (SA)</option>
+            <option value="aco">Муравьиный (ACO)</option>
+          </select></label>
+          <label>Начальное значение (seed)<input name="seed" type="number" min="0" max="9007199254740991" value="42" required></label>
+          <label class="toggle"><input name="weekend" type="checkbox"> Выходной день</label>
+          <label class="toggle"><input name="forecast" type="checkbox" checked> Прогноз спроса MLP</label>
+          <label class="toggle"><input name="swap" type="checkbox" checked> Замена батарей на месте</label>
+          <details>
+            <summary>Всплеск спроса</summary>
+            <label>ID станции<input name="station" placeholder="Например, S01"></label>
+            <label>Шаг (0–95)<input name="tick" type="number" min="0" max="95" value="32"></label>
+            <label>Дополнительные поездки<input name="extra" type="number" min="1" value="6"></label>
+          </details>
+          <button type="submit" disabled>Запустить симуляцию</button>
+          <button id="compare" type="button" class="secondary" disabled>Сравнить алгоритмы</button>
+        </form>
+      </aside>
+      <div class="workspace">
+        <p id="status" role="status">Загружаем сценарии…</p>
+        <div id="result" hidden>
+          <section class="panel">
+            <h2 id="run-title">Результаты</h2>
+            <dl id="metrics"></dl>
+          </section>
+          <section class="panel">
+            <div class="section-title"><h2>Карта станций</h2><output id="time" for="timeline"></output></div>
+            <iframe id="visualizer" title="Визуализатор станций и машин"></iframe>
+            <p class="legend"><span>Есть доступные самокаты</span><span>Нет доступных</span></p>
+            <label>Время суток<input id="timeline" type="range" min="0" max="95" value="0"></label>
+            <p id="tick-summary"></p>
+          </section>
+          <section class="panel">
+            <h2>Станции на выбранном шаге</h2>
+            <div class="scroll"><table>
+              <thead><tr><th>Станция</th><th>Всего</th><th>Доступно</th><th>Заряд</th></tr></thead>
+              <tbody id="stations"></tbody>
+            </table></div>
+          </section>
+        </div>
+        <section id="comparison" class="panel" hidden>
+          <h2 id="compare-title">Сравнение алгоритмов</h2>
+          <div class="scroll"><table>
+            <thead><tr><th>Алгоритм</th><th>Полезность</th><th>Спрос обслужен</th><th>Пробег</th><th>Время</th></tr></thead>
+            <tbody id="ranks"></tbody>
+          </table></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
