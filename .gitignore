@@ -5,6 +5,10 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 frontend/dist/
-artifacts/benchmark-v2/
+artifacts/
+.map-cache/
+.pnpm-store/
+frontend/.test-build/
+tools/.cache/
 .DS_Store
 *.log

@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from algorithms import AStarRouter, create_optimizer
+from api.v2 import router as v2_router
 from benchmarks.loader import list_scenario_summaries, load_scenario
 from core.schemas import (
     AlgorithmName,
@@ -19,10 +20,11 @@ from core.schemas import (
 from core.simulator import Simulator
 
 app = FastAPI(
-    title="Smart E-Scooter Rebalancing AI API",
-    version="0.1.0",
-    description="24-hour shared e-scooter rebalancing simulator and AI metaheuristics API.",
+    title="Scooter Redistribution — Benchmark v2",
+    version="0.2.0",
+    description="Use /api/v2 for redistribution. Daily-simulator endpoints are legacy.",
 )
+app.include_router(v2_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -42,13 +44,13 @@ def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/api/scenarios", response_model=list[ScenarioSummary])
+@app.get("/api/scenarios", response_model=list[ScenarioSummary], deprecated=True)
 def get_scenarios() -> list[ScenarioSummary]:
     """List available benchmark scenarios with fleet and graph metadata."""
     return list_scenario_summaries()
 
 
-@app.post("/api/simulate", response_model=SimulationResult)
+@app.post("/api/simulate", response_model=SimulationResult, deprecated=True)
 def run_simulation(request: SimulateRequest) -> SimulationResult:
     """Run a 24-hour simulation for the chosen scenario, algorithm, and flags."""
     try:
@@ -87,7 +89,7 @@ def run_simulation(request: SimulateRequest) -> SimulationResult:
     return simulator.run(optimizer, config)
 
 
-@app.get("/api/compare/{scenario_name}", response_model=ComparisonResponse)
+@app.get("/api/compare/{scenario_name}", response_model=ComparisonResponse, deprecated=True)
 def compare_algorithms(
     scenario_name: str,
     seed: int = Query(default=42),

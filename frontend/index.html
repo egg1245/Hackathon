@@ -1,72 +1,25 @@
 <!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Симулятор электросамокатов</title>
-  </head>
-  <body>
-    <header>
-      <h1>Симулятор электросамокатов</h1>
-      <a href="./visualizer/">Открыть визуализатор v2</a>
-    </header>
-    <main>
-      <aside class="panel">
-        <h2>Параметры</h2>
-        <form id="config">
-          <label>Сценарий<select name="scenario" required></select></label>
-          <p id="scenario-summary"></p>
-          <label>Алгоритм<select name="algorithm">
-            <option value="none">Без перераспределения</option>
-            <option value="greedy">Жадный</option>
-            <option value="sa" selected>Имитация отжига (SA)</option>
-            <option value="aco">Муравьиный (ACO)</option>
-          </select></label>
-          <label>Начальное значение (seed)<input name="seed" type="number" min="0" max="9007199254740991" value="42" required></label>
-          <label class="toggle"><input name="weekend" type="checkbox"> Выходной день</label>
-          <label class="toggle"><input name="forecast" type="checkbox" checked> Прогноз спроса MLP</label>
-          <label class="toggle"><input name="swap" type="checkbox" checked> Замена батарей на месте</label>
-          <details>
-            <summary>Всплеск спроса</summary>
-            <label>ID станции<input name="station" placeholder="Например, S01"></label>
-            <label>Шаг (0–95)<input name="tick" type="number" min="0" max="95" value="32"></label>
-            <label>Дополнительные поездки<input name="extra" type="number" min="1" value="6"></label>
-          </details>
-          <button type="submit" disabled>Запустить симуляцию</button>
-          <button id="compare" type="button" class="secondary" disabled>Сравнить алгоритмы</button>
-        </form>
-      </aside>
-      <div class="workspace">
-        <p id="status" role="status">Загружаем сценарии…</p>
-        <div id="result" hidden>
-          <section class="panel">
-            <h2 id="run-title">Результаты</h2>
-            <dl id="metrics"></dl>
-          </section>
-          <section class="panel">
-            <div class="section-title"><h2>Карта станций</h2><output id="time" for="timeline"></output></div>
-            <iframe id="visualizer" title="Визуализатор станций и машин"></iframe>
-            <p class="legend"><span>Есть доступные самокаты</span><span>Нет доступных</span></p>
-            <label>Время суток<input id="timeline" type="range" min="0" max="95" value="0"></label>
-            <p id="tick-summary"></p>
-          </section>
-          <section class="panel">
-            <h2>Станции на выбранном шаге</h2>
-            <div class="scroll"><table>
-              <thead><tr><th>Станция</th><th>Всего</th><th>Доступно</th><th>Заряд</th></tr></thead>
-              <tbody id="stations"></tbody>
-            </table></div>
-          </section>
-        </div>
-        <section id="comparison" class="panel" hidden>
-          <h2 id="compare-title">Сравнение алгоритмов</h2>
-          <div class="scroll"><table>
-            <thead><tr><th>Алгоритм</th><th>Полезность</th><th>Спрос обслужен</th><th>Пробег</th><th>Время</th></tr></thead>
-            <tbody id="ranks"></tbody>
-          </table></div>
-        </section>
-      </div>
-    </main>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
-</html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Scooter redistribution · Benchmark v2</title></head>
+<body>
+  <header><div><h1>Scooter redistribution</h1><p>Benchmark v2 · explicit road paths · official evaluation</p></div><a href="/visualizer/" target="_blank" rel="noreferrer">Open standalone visualizer</a></header>
+  <main>
+    <aside class="panel"><h2>The experiment</h2><form id="config">
+      <label>Find a case<input id="filter" type="search" placeholder="Rome, easy, closure…"></label>
+      <label>Case<select name="case" id="case" disabled></select></label>
+      <p id="case-summary">Loading the official manifest…</p>
+      <label>Algorithm<select id="algorithm"><option value="greedy">Greedy portfolio</option><option value="sa">Simulated annealing</option><option value="aco">Ant colony</option><option value="reference">Official greedy</option><option value="none">No transfers (diagnostic)</option></select></label>
+      <label>Random seed<input id="seed" type="number" min="0" max="2147483647" step="1" value="42" required></label>
+      <label>Search budget<input id="iterations" type="number" min="8" max="200" step="8" value="80" required></label>
+      <p>SA mutates destination order. ACO samples destination orders with pheromone reinforcement. Both decode feasible pickup/delivery pairs.</p>
+      <button id="solve" type="submit" disabled>Solve case</button><button id="compare" type="button" class="secondary" disabled>Compare all methods</button><button id="cancel" type="button" class="secondary" hidden>Cancel request</button>
+    </form><hr><h3>Fixed problem, fixed rules</h3><p>Reach every station target, finish by the deadline, and leave all vans empty. Pickup and drop-off are instantaneous.</p><p>Closures are known beforehand. Routes avoid roads closed at entry time; this does not demonstrate live discovery or replanning.</p></aside>
+    <div class="workspace">
+      <p id="status" role="status" aria-live="polite">Connecting to the API…</p><button id="retry" class="secondary" hidden>Retry</button>
+      <section class="panel"><div class="section-title"><h2 id="title">Select a case</h2><span id="source" class="badge">—</span></div><div id="metrics" class="metrics"><div><small>Complete</small><strong>—</strong></div></div><p id="provenance" class="note"></p><div class="downloads"><button id="download-case" class="secondary" disabled>Download Case JSON</button><button id="download-solution" class="secondary" disabled>Download Solution JSON</button><button id="download-evaluation" class="secondary" disabled>Download evaluation</button></div><p class="note">Solution downloads contain only <code>routes</code>, with explicit <code>edge_ids</code> on every stop. Evaluation is a separate file.</p></section>
+      <section class="panel visualization"><h2>Official-format playback</h2><p class="note">The supplied visualizer replays the selected case and solution. Metrics above come from the official Python evaluator.</p><iframe id="visualizer" title="V2 road routes, closures, station targets and van playback" src="/visualizer/"></iframe></section>
+      <section class="panel"><h2>Complete solutions first</h2><p class="note">Local ordering: total kilometres, then makespan. This is a declared comparison rule, not an official combined score. Incomplete runs are never ranked as improvements.</p><div class="scroll"><table><thead><tr><th>Method</th><th>Status</th><th>Distance km</th><th>Makespan min</th><th>Deficit</th><th>View</th></tr></thead><tbody id="comparison"></tbody></table></div><p class="note">Official greedy is replayed first, then its actual traversals are exported as explicit paths. All rows use the same path-validation mode.</p></section>
+      <section class="panel"><h2>What changed?</h2><p>Targets are supplied inputs. The former daily demand, battery and MLP simulator is retained only behind deprecated API endpoints for compatibility. It is not used in v2 evaluation.</p><p>The 1,000 official cases stay unchanged. Rome is a separate custom case with real directed OpenStreetMap roads and synthetic targets, travel times and closures.</p></section>
+    </div>
+  </main><script type="module" src="/src/main.ts"></script>
+</body></html>
