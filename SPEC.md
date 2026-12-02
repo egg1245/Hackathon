@@ -96,3 +96,9 @@ CORS enabled for `http://localhost:5173`.
 - `GET /api/scenarios` — Lists available scenarios and summary statistics.
 - `POST /api/simulate` — Executes simulation for chosen scenario, algorithm, seed, `is_weekend`, `use_mlp_forecast`, `battery_swapping`, and `surge_events`; returns full tick snapshots, metrics, and convergence history.
 - `GET /api/compare/{scenario}` — Runs and compares `none`, `greedy`, `sa`, and `aco` on the requested scenario.
+
+### 3.3 Published v2 benchmarks
+
+The v2 track plans redistribution to fixed station targets within one period. It uses directed roads, period-specific travel times, and permanent closures that take effect at the published minute. Vans may finish a road they entered before its closure. Stop actions are instantaneous, with drop-off before pickup.
+
+The v2 solver takes a case and an integer seed. Its solution contains van routes with ordered stops, transfer counts, and explicit `edge_ids` for every leg. A stop at the current node uses an empty edge list. The bundled evaluator must confirm all stops are served by the deadline, all station targets are met, and all vans finish empty. Report `distance_km` and `makespan_minutes` for each complete solution.
