@@ -1,12 +1,6 @@
 # How to plug your solution into the visualizer
 
-The visualizer is a single [HTML file](../frontend/visualizer/index.html). To export a ready-to-import pair from this project, run:
-
-```sh
-docker compose run --rm dev uv run python -m benchmarks.v2 --case edge_closure_detour --output artifacts/benchmark-v2/edge_closure_detour
-```
-
-The command runs the official evaluator and exports the Case JSON and Solution JSON. The visualizer takes **three inputs** (two required, one optional):
+The visualizer is a single file, [`vizualizator.html`](vizualizator.html). It takes **three inputs** (two required, one optional):
 
 1. **Case JSON** — the task instance (city, roads, stations, vans, closures). Usually taken as-is from `benchmarks_v2/cases/*.json`.
 2. **Solution JSON** — the output of your algorithm in a strict format.
@@ -88,7 +82,7 @@ Format rules:
 
 ## 3. How to import a solution into the visualizer
 
-1. Open [the visualizer](http://localhost:5173/visualizer/) or open the [HTML file](../frontend/visualizer/index.html) directly in a browser.
+1. Open [`vizualizator.html`](vizualizator.html) in a browser.
 2. In the **“1 · Benchmark input”** block:
    - **📂 Case JSON** → choose the case file;
    - **🚚 Solution JSON** → choose your solution file;
@@ -143,10 +137,10 @@ If you already have the solution in memory, just serialize it into this dict.
 
 ## 5. Verify before importing (mandatory)
 
-The project's export command above checks the solution with the official evaluator. To check a solution manually, unpack [the archive](../benchmarks/v2/benchmarks_v2.zip) into the project root and run its evaluator inside Docker:
+Check the solution with the same evaluator the visualizer uses:
 
 ```bash
-docker compose run --rm dev python benchmarks_v2/benchmark.py evaluate benchmarks_v2/cases/easy_morning_s11.json my_solution.json
+python benchmarks_v2/benchmark.py evaluate benchmarks_v2/cases/easy_morning_s11.json my_solution.json
 ```
 
 It returns JSON with `unmet_target`, `makespan_minutes`, `distance_km`, `complete` and `routes`. If it raises (`ValueError`), the visualizer will also show it as a red banner. Fix it until `"complete": true`.
@@ -168,7 +162,7 @@ The evaluator (and the visualizer) supports two ways to define the path between 
 
 If a stop is at the current node, pass an empty list `"edge_ids": []`.
 
-The [v2 evaluation rules](benchmark-v2-rules.txt) require explicit `edge_ids` on every leg for full-solution comparisons. Stop-plan comparisons use the evaluator's router and their own table.
+Per `uniform_rules_for_everyone.txt`: for comparing **full solutions** use explicit `edge_ids` on every leg; for comparing **stop plans only** use the mode without `edge_ids` with the evaluator's router. Do not mix the two modes in one table.
 
 ### 6.1. Reroute log (optional) — showing your own re-planning
 
@@ -209,7 +203,7 @@ The visualizer does **not** validate the log — it just draws the ⟳ markers a
 
 ## 7. Notes
 
-The **▶ Start** button plays the Solution JSON you loaded. The [visualizer source](../frontend/visualizer/index.html) also includes the reference `greedyV2` and an unwired `solveCase(caseData)` entry point.
+The visualizer never computes a solution on its own — the **▶ Start** button only plays the Solution JSON you loaded. If you want the browser to run your algorithm directly, you can still edit the code: [`vizualizator.html`](vizualizator.html) contains a `solveCase(caseData)` entry point (a reference greedy is included as `greedyV2`). It is no longer wired to any button, so to use it you would call it yourself and pass the result to `evaluateV2`.
 
 The reroute log is likewise only displayed, never generated: the visualizer attaches the loaded `reroutes` to the van states and draws the ⟳ markers. See §6.1.
 

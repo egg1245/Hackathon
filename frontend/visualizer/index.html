@@ -161,10 +161,6 @@
   .error-banner { background: color-mix(in srgb, var(--red) 16%, transparent); border: 1px solid var(--red); color: var(--red);
     padding: 9px 11px; border-radius: 10px; font-size: 12px; display: none; font-weight: 600; line-height: 1.45; }
   .empty-note { font-size: 12px; color: var(--muted); font-style: italic; padding: 4px 0; }
-  body[data-simulation] :is(#sidebar, #btn-focus, #btn-show-ui, .brand),
-  body[data-simulation] .badge:has(:is(#lbl-case, #lbl-solution, #lbl-reroutes, #lbl-deadline)) {
-    display: none;
-  }
 </style>
 </head>
 <body data-theme="light">
@@ -563,7 +559,6 @@ let themeMode = "auto", currentTheme = "light";
 let view = { scale: 1, panX: 0, panY: 0 };
 let drag = { active: false, moved: false, sx: 0, sy: 0, panX: 0, panY: 0 };
 let mouse = { x: -1, y: -1, node: null };
-let playback = null;
 
 const canvas = document.getElementById("map");
 const ctx = canvas.getContext("2d");
@@ -587,7 +582,6 @@ function buildTimelines() {
 }
 function stationInitial(sid) { const s = ((caseData && caseData.stations) || []).find(x => x.id === sid); return s ? s.available : 0; }
 function liveAvailable(sid, t) {
-  if (playback) return playback.frames[playbackTick(t)].stations.get(sid)?.usable_scooters ?? 0;
   let v = stationInitial(sid);
   const arr = stationTimeline[sid] || [];
   for (let i = 0; i < arr.length; i++) { if (arr[i].at <= t + 1e-9) v += arr[i].delta; else break; }
@@ -655,63 +649,21 @@ function truckSample(st, t) {
       const a = NODES[e.from], b = NODES[e.to];
       const span = Math.max(1e-9, tr.arrive_minute - tr.depart_minute);
       const r = clamp((t - tr.depart_minute) / span, 0, 1);
-      return { x: a.x_km + (b.x_km - a.x_km) * r, y: a.y_km + (b.y_km - a.y_km) * r };
+      return window.sampleRoad ? window.sampleRoad(e, a, b, r)
+        : { x: a.x_km + (b.x_km - a.x_km) * r, y: a.y_km + (b.y_km - a.y_km) * r };
     }
   }
   const last = EDGES[trav[trav.length - 1].edge_id]; const n = NODES[last.to];
   return { x: n.x_km, y: n.y_km };
 }
 function truckLoad(st, t) { let load = 0; for (const v of st.visits) { if (v.at_minute <= t + 1e-9) load = v.load_after; else break; } return load; }
+function traceRoad(edge, toPx, start = true) {
+  if (!edge) return;
+  const a = NODES[edge.from], b = NODES[edge.to];
+  const points = window.roadShape ? window.roadShape(edge, a, b) : [[a.x_km, a.y_km], [b.x_km, b.y_km]];
+  points.forEach(([x, y], i) => { const p = toPx(x, y); if (start && i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+}
 function truckActiveIndex(st, t) { for (let i = 0; i < st.visits.length; i++) if (st.visits[i].at_minute > t + 1e-9) return i; return st.visits.length; }
-
-/* ------------------------------ dashboard playback ------------------------------ */
-function playbackTick(time) {
-  return Math.min(playback.frames.length - 1, Math.floor(time / 15));
-}
-function playbackEnd() {
-  return playback ? playback.frames.length * 15 : (simResult.ok ? simResult.metrics.makespan_minutes : 0);
-}
-function loadPlayback(data, runId) {
-  playback = {
-    runId, lastTick: -1,
-    frames: data.snapshots.map(snapshot => ({
-      ...snapshot,
-      stations: new Map(snapshot.stations.map(st => [st.station_id, st])),
-      vans: new Map(snapshot.vans.map(van => [van.van_id, van])),
-    })),
-  };
-  const { stations, edges, vans } = data.scenario;
-  caseData = {
-    nodes: stations.map(s => ({ id: s.id, x_km: s.x, y_km: s.y })),
-    edges: edges.map((e, i) => ({ id: String(i), from: e.source, to: e.target })),
-    stations: stations.map(s => ({ id: s.id, node_id: s.id, kind: s.zone_type, name: s.name })),
-    trucks: vans.map(v => ({ id: v.id, start_node_id: v.start_station_id, capacity: v.capacity })),
-  };
-  buildGraph(caseData);
-  simResult = { ok: false, states: {} };
-  effectiveEvents = [];
-  activeActions = [];
-  mouse.node = null;
-  document.body.dataset.simulation = "";
-  document.getElementById("sel-speed").value = "100";
-  document.getElementById("btn-reset").click();
-  resizeCanvas();
-  resetView();
-}
-if (window.parent !== window) {
-  window.addEventListener("message", event => {
-    if (event.source !== window.parent || event.origin !== self.origin) return;
-    const message = event.data;
-    if (message?.type === "simulation" && message.simulation?.snapshots?.length) {
-      loadPlayback(message.simulation, message.runId);
-    } else if (message?.type === "seek" && playback && message.runId === playback.runId
-      && Number.isInteger(message.tick) && message.tick >= 0 && message.tick < playback.frames.length) {
-      simTime = message.tick * 15;
-      updateUI();
-      draw();
-    }
-  });
-}
 
 /* ------------------------------ rendering ------------------------------ */
 function resizeCanvas() {
@@ -728,13 +680,15 @@ function getTransform() {
   pts.forEach(p => { minX = Math.min(minX, p.x_km); maxX = Math.max(maxX, p.x_km); minY = Math.min(minY, p.y_km); maxY = Math.max(maxY, p.y_km); });
   if (!isFinite(minX)) { minX = 0; maxX = 1; minY = 0; maxY = 1; }
   const spanX = Math.max(1e-3, maxX - minX), spanY = Math.max(1e-3, maxY - minY);
-  const padX = 90, padTop = 100, padBot = 70;
+  const padX = w < 600 ? 30 : 90;
+  const padTop = w < 760 ? document.getElementById("topbar").getBoundingClientRect().height + 30 : 100;
+  const padBot = 70;
   const availW = Math.max(50, w - padX * 2), availH = Math.max(50, h - padTop - padBot);
   const base = Math.min(availW / spanX, availH / spanY);
   const offsetX = padX + (availW - spanX * base) / 2, offsetY = padTop + (availH - spanY * base) / 2;
   const cx = w / 2, cy = h / 2, vs = view.scale;
   return { scale: base * vs, toPx: (x, y) => {
-    const bx = offsetX + (x - minX) * base, by = h - (offsetY + (y - minY) * base);
+    const bx = offsetX + (x - minX) * base, by = offsetY + (maxY - y) * base;
     return { x: (bx - cx) * vs + cx + view.panX, y: (by - cy) * vs + cy + view.panY };
   } };
 }
@@ -789,11 +743,11 @@ function drawInner() {
       ctx.save();
       ctx.strokeStyle = "#ff2b2b"; ctx.lineWidth = (4.5 + 1.6 * pulse) * vs; ctx.lineCap = "round";
       ctx.shadowColor = "#ff2b2b"; ctx.shadowBlur = (14 + 12 * pulse) * vs; ctx.globalAlpha = 0.95;
-      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      ctx.beginPath(); traceRoad(EDGES[pair.ids[0]], toPx); ctx.stroke();
       ctx.restore();
     } else {
       ctx.strokeStyle = roadGray; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      ctx.beginPath(); traceRoad(EDGES[pair.ids[0]], toPx); ctx.stroke();
     }
   });
 
@@ -806,9 +760,7 @@ function drawInner() {
     st.traversals.forEach(tv => {
       const e = EDGES[tv.edge_id]; if (!e) return;
       const a = NODES[e.from], b = NODES[e.to]; if (!a || !b) return;
-      const pa = toPx(a.x_km, a.y_km), pb = toPx(b.x_km, b.y_km);
-      if (!started) { ctx.moveTo(pa.x, pa.y); started = true; }
-      ctx.lineTo(pb.x, pb.y);
+      traceRoad(e, toPx, !started); started = true;
     });
     ctx.stroke(); ctx.globalAlpha = 1;
   });
@@ -827,7 +779,7 @@ function drawInner() {
 
   // intersections (nodes without a station)
   Object.values(NODES).forEach(n => {
-    if (STATION_BY_NODE[n.id]) return;
+    if (STATION_BY_NODE[n.id] || caseData.nodes.length > 500) return;
     const p = toPx(n.x_km, n.y_km);
     ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(2, R * 0.3), 0, Math.PI * 2);
     ctx.fillStyle = col.muted; ctx.globalAlpha = 0.75; ctx.fill(); ctx.globalAlpha = 1;
@@ -838,7 +790,7 @@ function drawInner() {
     const node = NODES[s.node_id]; if (!node) return;
     const p = toPx(node.x_km, node.y_km);
     const avail = liveAvailable(s.id, simTime);
-    const diff = playback ? (avail > 0 ? 0 : -1) : avail - s.target;
+    const diff = avail - s.target;
     let ring = STATUS.green; if (diff > 0) ring = STATUS.blue; else if (diff < 0) ring = STATUS.red;
     ctx.save();
     ctx.shadowColor = isDarkTheme() ? "rgba(0,0,0,0.55)" : "rgba(15,23,42,0.22)";
@@ -853,9 +805,8 @@ function drawInner() {
   // trucks (always visible)
   ((caseData && caseData.trucks) || []).forEach((t, i) => {
     const st = simResult.states ? simResult.states[t.id] : null;
-    const van = playback?.frames[playbackTick(simTime)].vans.get(t.id);
-    const start = NODES[t.start_node_id];
-    const pos = van || (st ? truckSample(st, simTime) : { x: start?.x_km ?? 0, y: start?.y_km ?? 0 });
+    const initial = NODES[t.start_node_id];
+    const pos = st ? truckSample(st, simTime) : { x: initial?.x_km || 0, y: initial?.y_km || 0 };
     const p = toPx(pos.x, pos.y);
     // truck rides exactly on the road centreline (no lateral offset)
     const W = Math.max(48, baseRadius() * 4.5) * vs, th = W * 0.62;
@@ -866,7 +817,7 @@ function drawInner() {
     ctx.shadowBlur = 8 * vs; ctx.shadowOffsetY = 2 * vs;
     drawTruckIcon(ctx, cx2, cy2, W, color, col.iconLine, col.wheel);
     ctx.restore();
-    const load = van?.load ?? (st ? truckLoad(st, simTime) : 0);
+    const load = st ? truckLoad(st, simTime) : 0;
     const label = t.id + "  " + load + "/" + t.capacity;
     ctx.font = "bold " + Math.round(11 * vs) + "px sans-serif"; ctx.textAlign = "center";
     const lw = ctx.measureText(label).width + 12 * vs, ly = cy2 + th * 0.62 + 11 * vs;
@@ -927,11 +878,7 @@ function drawInner() {
     const p = toPx(n.x_km, n.y_km);
     let lines;
     const s = STATION_BY_NODE[n.id];
-    if (s && playback) {
-      const station = playback.frames[playbackTick(simTime)].stations.get(s.id);
-      lines = [s.id + " · " + s.name, "Доступно: " + (station?.usable_scooters ?? 0),
-        "Заряд: " + fmt(station?.avg_battery ?? 0, 0) + "%"];
-    } else if (s) {
+    if (s) {
       lines = [s.id + "  ·  " + (s.kind || "station"), "node: " + n.id,
         "available: " + liveAvailable(s.id, simTime), "target: " + s.target,
         "balance: " + (liveAvailable(s.id, simTime) - s.target)];
@@ -966,21 +913,6 @@ function draw() {
 function fmt(v, d) { return Number(v).toFixed(d); }
 function updateUI() {
   document.getElementById("lbl-time").textContent = fmt(simTime, 1);
-  if (playback) {
-    const tick = playbackTick(simTime);
-    const frame = playback.frames[tick];
-    document.getElementById("lbl-period").textContent = frame.phase;
-    if (caseData.period !== frame.phase) {
-      caseData.period = frame.phase;
-      currentTheme = resolveTheme();
-      document.body.dataset.theme = currentTheme;
-    }
-    if (tick !== playback.lastTick) {
-      playback.lastTick = tick;
-      window.parent.postMessage({ type: "tick", runId: playback.runId, tick }, self.origin);
-    }
-    return;
-  }
   const m = simResult.ok ? simResult.metrics : null;
 
   if (m) {
@@ -1004,7 +936,8 @@ function updateUI() {
   const liveMakespan = Object.values(simResult.states || {}).reduce((mx, st) => {
     const last = st.traversals.length ? st.traversals[st.traversals.length - 1].arrive_minute : 0; return Math.max(mx, last);
   }, 0);
-  document.getElementById("m-makespan-sub").textContent = "live: " + fmt(liveMakespan, 1) + " min";
+  document.getElementById("m-makespan-sub").textContent = window.liveMode
+    ? "Observed so far · not an offline ranking" : "live: " + fmt(liveMakespan, 1) + " min";
 
   // allocation plan
   const alloc = document.getElementById("alloc-plan");
@@ -1079,7 +1012,7 @@ function loop(ts) {
   if (isRunning) {
     const speed = parseFloat(document.getElementById("sel-speed").value) || 1;
     simTime += Math.min(2, dtSec * speed);
-    const makespan = playbackEnd();
+    const makespan = simResult.ok ? simResult.metrics.makespan_minutes : 0;
     if (simTime >= makespan) { simTime = makespan; isRunning = false; document.getElementById("btn-play").textContent = "✔ Done"; }
     updateUI();
   }
@@ -1112,7 +1045,6 @@ canvas.addEventListener("wheel", (e) => {
   zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - rect.left, e.clientY - rect.top);
 }, { passive: false });
 canvas.addEventListener("click", (e) => {
-  if (playback) return;
   if (drag.moved) { drag.moved = false; return; }
   const rect = canvas.getBoundingClientRect();
   const mx = e.clientX - rect.left, my = e.clientY - rect.top;
@@ -1149,7 +1081,7 @@ canvas.addEventListener("mousemove", (e) => {
 canvas.addEventListener("mouseleave", () => { mouse.node = null; });
 
 document.getElementById("btn-play").onclick = () => {
-  const makespan = playbackEnd();
+  const makespan = simResult.ok ? simResult.metrics.makespan_minutes : 0;
   if (!isRunning && simTime >= makespan) simTime = 0;
   isRunning = !isRunning; lastTs = null;
   document.getElementById("btn-play").textContent = isRunning ? "⏸ Pause" : "▶ Start";
@@ -1186,7 +1118,7 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "+" || e.key === "=") { zoomAt(1.25, canvas.clientWidth / 2, canvas.clientHeight / 2); }
   else if (e.key === "-" || e.key === "_") { zoomAt(1 / 1.25, canvas.clientWidth / 2, canvas.clientHeight / 2); }
   else if (e.key === "0") { resetView(); }
-  else if (!playback && (e.key === "h" || e.key === "H")) { toggleFocus(); }
+  else if (e.key === "h" || e.key === "H") { toggleFocus(); }
 });
 window.addEventListener("resize", () => { resizeCanvas(); draw(); });
 
@@ -1201,5 +1133,6 @@ window.addEventListener("resize", () => { resizeCanvas(); draw(); });
   requestAnimationFrame(loop);
 })();
 </script>
+<script type="module" src="/src/visualizer-bridge.ts"></script>
 </body>
 </html>
