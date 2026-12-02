@@ -29,7 +29,7 @@ No-op results with remaining deficit are excluded from rankings.
 
 ## Checks
 
-- Python gate: Ruff, mypy and 37 tests passed, including existing legacy tests.
+- Python gate: Ruff, mypy and 44 tests passed, including existing legacy tests.
 - Frontend gate: 6 tests, strict TypeScript and production build passed.
 - Official control answers: all nine reference examples checked against the unchanged evaluator.
 - All road-closure timing, load, target and deadline checks are performed by the official evaluator.
@@ -37,3 +37,18 @@ No-op results with remaining deficit are excluded from rankings.
 - Browser: Rome solution exported with only `routes`, explicit paths on every stop, then re-imported into `/api/v2/evaluate` with `complete=true`.
 - Browser: the supplied visualizer matches the official `edge_closure_detour` metrics (4.9 km, 8 minutes, complete).
 - Browser: playback, algorithm comparison, official/custom switching, same-origin bridge, locked embedded inputs and narrow-screen layout checked.
+
+## Online demonstration validation
+
+- The initial solver receives no future closure events. At minute 1, the engine
+  reveals X–D's closure with the fleet state; the van finishes A–X and replans at
+  X at minute 2. Final replay still yields 4.9 km / 8 minutes / complete.
+- On `edge_single_transfer` (no scheduled events), a user-injected X–D closure
+  at 0.5 minutes causes the observed X–C–D reroute at minute 2. The browser
+  completes at 8 minutes / 3.4 km / zero deficit and exports the actual reroute log.
+- Tests cover hidden future information, preserved travelled prefixes, closures
+  during an entered edge, exact-time injection, infeasible detours/deadlines,
+  scooter conservation, deterministic stepping and stale API revisions.
+- Live exports keep Case, strict Solution, evaluation and reroute log separate.
+  The original official evaluator independently validates completed executions.
+- Online runs are separate from the unchanged offline aggregate above.

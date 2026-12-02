@@ -1,6 +1,7 @@
 import type { Case, Evaluation, Solution } from './v2-types';
 import { roadShape, sampleRoad } from './road-geometry';
 import './visualizer-patches.css';
+import { isLive, selectLiveRoad, stopLive, updateLive } from './live-visualizer';
 
 Object.assign(window, { roadShape, sampleRoad });
 if (parent !== window) {
@@ -8,6 +9,7 @@ if (parent !== window) {
   document.getElementById('map')?.addEventListener('click', event => {
     // Embedded comparisons must replay the fixed case, not silently add manual closures.
     event.stopImmediatePropagation();
+    if (isLive()) selectLiveRoad(event);
   }, { capture: true });
 }
 
@@ -27,10 +29,14 @@ if (canvasWrap) new ResizeObserver(() => { resizeCanvas(); draw(); }).observe(ca
 // keeps its own import buttons and evaluation/playback implementation.
 window.addEventListener('message', event => {
   if (event.source !== parent || event.origin !== location.origin) return;
+  if (event.data?.type === 'live-state') { updateLive(event.data); return; }
+  if (event.data?.type === 'live-stop') { stopLive(); return; }
   if (event.data?.type === 'benchmark-v2-clear') {
+    stopLive();
     caseData = null; solutionData = null; solutionName = '—'; initSim(true); return;
   }
   if (event.data?.type !== 'benchmark-v2') return;
+  stopLive();
   caseData = event.data.case; solutionData = event.data.solution; solutionName = event.data.name;
   resizeCanvas(); initSim(true); resetView();
   if (solutionData) parent.postMessage({ type: 'v2-evaluated', requestId: event.data.requestId,

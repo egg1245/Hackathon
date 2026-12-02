@@ -109,3 +109,10 @@ select { min-width: 0; max-width: 100%; }
   .downloads { display: grid; grid-template-columns: minmax(0, 1fr); }
   .downloads button { width: 100%; }
 }
+
+.live-panel { border-color: #318b71; }
+.live-panel label { margin-top: 1rem; }
+#live-log { max-height: 220px; overflow: auto; overflow-wrap: anywhere; font-size: .85rem; }
+#live-log li { margin: .5rem 0; }
+#live-vans p { border-bottom: 1px solid #d5e0dc; padding: .5rem 0; font-size: .85rem; }
+#live-vans button { width: auto; margin: .5rem; font-size: .8rem; }

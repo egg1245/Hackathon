@@ -1,6 +1,7 @@
 import './style.css';
 import { api } from './api';
 import { Experiment, ranked } from './state';
+import { LiveController } from './live';
 import { algorithms, names } from './v2-types';
 import type { Algorithm, CaseSummary, Run, Settings } from './v2-types';
 
@@ -14,20 +15,25 @@ const iframe = el<HTMLIFrameElement>('visualizer');
 let cases: CaseSummary[] = [], shown: Run | undefined, shownCase: object | null = null;
 let ready = false;
 let sentId = 0;
+const live = new LiveController(iframe, () => ({ ...experiment.settings, algorithm: experiment.selected }), () => {
+  render(); if (!live.active) send();
+});
 const format = (n: number): string => n.toLocaleString('en-GB', { maximumFractionDigits: 2 });
 
 function send(): void {
   if (!ready || !experiment.case) return;
+  if (live.active) { live.syncFrame(true); return; }
   iframe.contentWindow?.postMessage({ type: 'benchmark-v2', requestId: ++sentId, case: experiment.case,
     solution: experiment.result?.solution ?? null, name: experiment.result ? names[experiment.selected] : '—' }, location.origin);
 }
 function render(): void {
   const { busy, result, error, progress } = experiment;
-  el('status').textContent = error || progress || (result ? 'Evaluated by the official Python evaluator.' : 'Ready to solve.');
+  el('status').textContent = live.active ? 'Online demonstration active. Offline benchmark results are retained separately.'
+    : error || progress || (result ? 'Evaluated by the official Python evaluator.' : 'Ready to solve.');
   el('status').dataset.error = String(!!error);
   el('retry').hidden = !error;
-  el<HTMLButtonElement>('solve').disabled = busy || !experiment.case;
-  el<HTMLButtonElement>('compare').disabled = busy || !experiment.case;
+  el<HTMLButtonElement>('solve').disabled = busy || !experiment.case || live.active;
+  el<HTMLButtonElement>('compare').disabled = busy || !experiment.case || live.active;
   el('cancel').hidden = !busy;
   el<HTMLButtonElement>('download-case').disabled = !experiment.case;
   el<HTMLButtonElement>('download-solution').disabled = !result;
@@ -61,6 +67,7 @@ function render(): void {
       const cell = document.createElement('td'); cell.textContent = String(value); row.append(cell);
     }
     const cell = document.createElement('td'), button = document.createElement('button');
+    button.disabled = live.active;
     button.textContent = 'View'; button.className = 'secondary'; button.onclick = () => {
       experiment.selected = run.algorithm; el<HTMLSelectElement>('algorithm').value = run.algorithm; render();
     }; cell.append(button); row.append(cell); body.append(row);
@@ -76,7 +83,7 @@ function settings(): Settings {
     seed: Number(el<HTMLInputElement>('seed').value), iterations: Number(el<HTMLInputElement>('iterations').value) };
 }
 async function configure(): Promise<void> {
-  if (el<HTMLFormElement>('config').reportValidity()) await experiment.configure(settings());
+  if (el<HTMLFormElement>('config').reportValidity()) { live.reset(); await experiment.configure(settings()); }
 }
 function fillCases(): void {
   const filter = el<HTMLInputElement>('filter').value.toLowerCase(), selected = experiment.settings.case_id;
@@ -94,9 +101,9 @@ el('filter').addEventListener('input', fillCases);
 for (const id of ['case', 'seed', 'iterations']) el(id).addEventListener('change', () => { void configure(); });
 el('algorithm').addEventListener('change', () => {
   const value = el<HTMLSelectElement>('algorithm').value as Algorithm;
-  if (algorithms.includes(value)) { experiment.selected = value; render(); }
+  if (algorithms.includes(value)) { live.reset(); experiment.selected = value; render(); send(); }
 });
-el('config').addEventListener('submit', event => { event.preventDefault(); void experiment.run(); });
+el('config').addEventListener('submit', event => { event.preventDefault(); if (!live.active) void experiment.run(); });
 el('compare').onclick = () => { if (el<HTMLFormElement>('config').reportValidity()) void experiment.run(true); };
 el('cancel').onclick = () => experiment.cancel();
 el('retry').onclick = () => { if (!cases.length) void initialize(); else if (!experiment.case) void configure(); else void experiment.run(); };
@@ -112,6 +119,9 @@ el('download-evaluation').onclick = () => download('evaluation', experiment.resu
 iframe.addEventListener('load', () => { ready = true; send(); });
 window.addEventListener('message', event => {
   if (event.origin !== location.origin || event.source !== iframe.contentWindow) return;
+  if (event.data?.type === 'live-road-selection' && live.active) {
+    live.selectRoads(event.data.edge_ids); return;
+  }
   if (event.data?.type === 'v2-ready') { ready = true; send(); }
   if (event.data?.type === 'v2-evaluated' && event.data.requestId === sentId && experiment.result) {
     const expected = experiment.result.evaluation, actual = event.data.metrics;

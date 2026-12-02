@@ -936,7 +936,8 @@ function updateUI() {
   const liveMakespan = Object.values(simResult.states || {}).reduce((mx, st) => {
     const last = st.traversals.length ? st.traversals[st.traversals.length - 1].arrive_minute : 0; return Math.max(mx, last);
   }, 0);
-  document.getElementById("m-makespan-sub").textContent = "live: " + fmt(liveMakespan, 1) + " min";
+  document.getElementById("m-makespan-sub").textContent = window.liveMode
+    ? "Observed so far · not an offline ranking" : "live: " + fmt(liveMakespan, 1) + " min";
 
   // allocation plan
   const alloc = document.getElementById("alloc-plan");

@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from algorithms import AStarRouter, create_optimizer
+from api.live import router as live_router
 from api.v2 import router as v2_router
 from benchmarks.loader import list_scenario_summaries, load_scenario
 from core.schemas import (
@@ -25,6 +26,7 @@ app = FastAPI(
     description="Use /api/v2 for redistribution. Daily-simulator endpoints are legacy.",
 )
 app.include_router(v2_router)
+app.include_router(live_router)
 
 app.add_middleware(
     CORSMiddleware,

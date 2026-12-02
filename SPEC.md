@@ -87,3 +87,42 @@ included in the custom case and `benchmarks/v2/custom/README.md`.
 
 All Python and frontend commands run inside Docker. `./check.sh py` and
 `./check.sh fe` are required gates. Existing legacy tests remain intact.
+
+## Online closure/replanning demonstration
+
+This separate mode addresses live event handling; its results do not enter the
+offline benchmark ranking. `LiveSession` owns the future event queue. The initial
+solver and `LiveReplanner` receive a copy of the case with `events: []`.
+Only when the simulation reaches an event does it call `on_closure(event, fleet)`.
+The fleet observation includes each van's node, current traversal, remaining
+roads and load. Online play advances the server's simulation clock incrementally;
+it is not playback of a solution precomputed with the closure schedule.
+
+At a junction, if a newly known closure intersects the remaining leg, Dijkstra
+replaces that remaining path using only revealed closures. Completed traversals,
+pickup/drop history and an in-progress crossing are immutable. Vans already on
+a closing road finish crossing, then replan at the next junction. This mode
+replans road paths; it retains the current pickup/delivery assignments. If no
+route meets the deadline, mark the van blocked and retain its cargo/deficit.
+Do not fabricate a complete solution or silently drop an assignment.
+
+The user may inject new closures after starting. A manual action is timestamped
+at the next distinguishable instant (current minute + 0.000001), so it cannot
+retroactively invalidate a road entered at the displayed instant. Scheduled
+closures still occur before new edge entries at their exact timestamp.
+
+Live mutation requests carry a revision and are serialized per session. Sessions
+are in-memory, bounded to eight, expire after 30 idle minutes, and disappear on
+server restart. The UI can pause, step, resume, select roads on the map, inject
+closures and inspect the actual replanning log. Stopping/changing configuration
+discards the session and leaves offline comparison results separate.
+
+After completion, export Case, strict Solution, evaluation and `{reroutes: [...]}`
+as separate files. The exported case includes injected closures. The final
+executed route is independently replayed by the unchanged official evaluator.
+Reroute logs contain the actual junction/time and old/new remaining road IDs.
+The static evaluator validates the final route; information-hiding and live
+reaction are additionally verified by online-engine tests and interaction.
+
+Online API: `POST /api/v2/live`, `GET/DELETE /api/v2/live/{id}`,
+`POST .../{id}/advance`, `POST .../{id}/closures`, `GET .../{id}/export`.

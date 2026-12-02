@@ -30,13 +30,47 @@ supplied visualizer replays the selected case and explicit solution. Download
 only a `routes` root; it can also be loaded directly into the original supplied
 `vizualizator.html`. See [the guide](docs/visualizer-guide.md).
 
-The embedded visualizer locks manual case imports/road edits to keep comparisons
-on the selected input. Open `/visualizer/` separately to use its original file
-imports and exploratory closure controls. The Python evaluator is authoritative;
+In offline mode the embedded visualizer locks manual case imports/road edits to
+keep comparisons on the selected input. Open `/visualizer/` separately to use its
+original file imports and exploratory closure controls. The Python evaluator is authoritative;
 the dashboard flags a visualizer metric mismatch. Rome additionally uses curved
 road geometry for display; geometry does not replace edge lengths or travel times.
 
 Stop local services with `docker compose down` (preserves dependency volumes).
+
+## Live closures and replanning
+
+The **Live replanning demo** panel runs a separate, incremental online session.
+The planner starts with **no future closure schedule**. The simulation reveals
+events when their time arrives and calls the replanner with the current fleet
+state. An affected van finishes any road it already entered, then replaces its
+remaining path at the next junction. Completed travel and carried scooters are
+preserved. Offline benchmark rows are not changed by this experiment.
+
+Try an unexpected closure:
+
+1. Select `edge_single_transfer` (it has no scheduled closures).
+2. Click **Start live session**, select **0.5 min**, then **Advance one step**.
+3. Click the X–D road in the map, or enter `X_D, D_X` in the road field.
+4. Click **Close selected roads now**, then **Play live**.
+5. At minute 2 the van reaches X and replans from `X_D` to `X_C, C_D`.
+6. It finishes at minute 8, travelling 3.4 km, with zero deficit. Export the live
+   Case, Solution, reroute log and evaluation as separate files.
+
+For automatic event delivery, use `edge_closure_detour`: the closure is hidden
+until minute 1, the affected van replans at X at minute 2, and both vans finish
+with the official control metrics (4.9 km and 8 minutes).
+
+Live mode replans **road paths**, retaining pickup/delivery assignments. It reports
+blocked/incomplete runs if a closure disconnects the route or makes the deadline
+unreachable. Final solutions are exported only on completion and rechecked with
+the unchanged official evaluator against the case including injected closures.
+The reroute log records actual online decisions, not decorative markers.
+
+Sessions are local in-memory state: up to eight, with a 30-minute idle expiry.
+Restarting the API loses them. Stop a session when finished. Manual closures are
+applied just after the displayed instant to preserve edges already entered;
+scheduled events retain the official exact-time semantics.
 
 ## Solve and evaluate from the CLI
 
@@ -92,7 +126,8 @@ Check validity and `complete` **before** comparing both `distance_km` and
 `makespan_minutes`. Local UI ordering is distance first, makespan second; it is
 explicitly a project convention, not a weighted score required by the slides.
 Closures are known offline; passing the static evaluator is not proof of online
-replanning. The reference baseline's global optimality is never assumed.
+replanning. Use the separate live demonstration and its tests for that capability.
+The reference baseline's global optimality is never assumed.
 
 ## Rome
 
