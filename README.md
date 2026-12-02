@@ -14,6 +14,7 @@ See [SPEC.md](SPEC.md) for the complete problem physics, invariants, and mathema
 ├── api/                # FastAPI REST server (CORS enabled for localhost:5173)
 ├── experiments/        # Benchmark runner, Markdown results table, and matplotlib plots
 ├── tests/              # Invariants, A* optimality, performance, and API integration tests
+├── frontend/           # TypeScript dashboard for simulation playback and algorithm comparison
 ├── Dockerfile          # Python 3.12 + uv + Node 22 dev environment
 ├── docker-compose.yml  # Isolated dev container mounting workspace and /opt/venv volume
 └── check.sh            # POSIX verification script (ruff, mypy, pytest)
@@ -61,3 +62,27 @@ Outputs are written to `experiments/results.md` and `experiments/plots/`.
 docker compose run --rm --service-ports dev uv run uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 Endpoints: `GET /api/health`, `GET /api/scenarios`, `POST /api/simulate`, `GET /api/compare/{scenario}`.
+
+### 5. Start the dashboard and API together
+
+```sh
+docker compose run --rm -w /workspace/frontend dev npm ci
+docker compose run --rm --service-ports dev sh -c 'uv run uvicorn api.main:app --host 0.0.0.0 --port 8000 & curl -fsS --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/health && cd frontend && npm run dev'
+```
+
+Open [the dashboard](http://localhost:5173) and run a simulation. The results embed [the supplied visualizer](frontend/visualizer/index.html) with the station and van states from the API. Use **Start** to play the day or the slider below the map to inspect a specific 15-minute step. The dashboard also compares the four algorithms. The Vite server proxies API requests to FastAPI inside the same container. Stop the combined process with Ctrl+C.
+
+Open [the standalone v2 visualizer](http://localhost:5173/visualizer/) to import a Case and Solution pair. See the [visualizer guide](docs/visualizer-guide.md).
+
+Run `./check.sh fe` from Git Bash or a POSIX shell to type-check and build the frontend.
+
+### 6. Run the published v2 benchmarks
+
+The [v2 archive](benchmarks/v2/benchmarks_v2.zip) contains the manifest, 1,000 cases, and the official evaluator. The v2 solver reads them directly from the archive and submits explicit road IDs for every leg. It accounts for the time at which each road closes.
+
+```sh
+docker compose run --rm dev uv run python -m benchmarks.v2 --all --output artifacts/benchmark-v2
+docker compose run --rm dev uv run python -m benchmarks.v2 --case edge_closure_detour --output artifacts/benchmark-v2/edge_closure_detour
+```
+
+The full run writes `metrics.csv` with total distance per case and the completion time of its last van. The single-case run also exports `*.case.json` and `*.solution.json` for the standalone visualizer. See the [v2 evaluation rules](docs/benchmark-v2-rules.txt).
