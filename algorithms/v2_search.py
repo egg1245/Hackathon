@@ -104,6 +104,8 @@ def optimize(
 ) -> tuple[Plan, list[TracePoint]]:
     network = RoadNetwork(case)
     initial = baseline(case, network, seed)
+    if algorithm in ("sa", "aco") and iterations == 0:
+        return initial, [TracePoint(0, initial.distance, initial.distance)]
     if algorithm == "sa":
         return anneal(case, network, initial, seed, iterations)
     if algorithm == "aco":

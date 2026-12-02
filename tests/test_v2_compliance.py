@@ -113,6 +113,16 @@ def test_noop_is_incomplete_and_rome_satisfies_the_official_case_rules() -> None
     assert not run_solver(case, "none", seed=42)["evaluation"]["complete"]
 
 
+@pytest.mark.parametrize("algorithm", ["sa", "aco"])
+def test_zero_search_budget_keeps_the_complete_greedy_baseline(algorithm: Algorithm) -> None:
+    case = load_case("easy_daytime_s11")
+    baseline = run_solver(case, "greedy", seed=42)
+    searched = run_solver(case, algorithm, seed=42, iterations=0)
+    assert searched["solution"] == baseline["solution"]
+    assert len(searched["convergence"]) == 1
+    assert searched["convergence"][0]["iteration"] == 0
+
+
 def test_v2_api_exports_a_strict_solution_and_rejects_invalid_modes() -> None:
     client = TestClient(app)
     summaries = client.get("/api/v2/cases").json()

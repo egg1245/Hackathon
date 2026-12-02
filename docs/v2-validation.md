@@ -29,7 +29,7 @@ No-op results with remaining deficit are excluded from rankings.
 
 ## Checks
 
-- Python gate: Ruff, mypy and 35 tests passed, including existing legacy tests.
+- Python gate: Ruff, mypy and 37 tests passed, including existing legacy tests.
 - Frontend gate: 6 tests, strict TypeScript and production build passed.
 - Official control answers: all nine reference examples checked against the unchanged evaluator.
 - All road-closure timing, load, target and deadline checks are performed by the official evaluator.
